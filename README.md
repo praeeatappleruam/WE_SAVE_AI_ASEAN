@@ -155,6 +155,7 @@ POST /api/alert/sos                   Receive SOS signal
 
 ---
 
+
 ## ASEAN Impact
 
 WE SAVE is built on open data available across all ASEAN nations. Scaling to new countries requires no rebuild — only swapping the terrain and flood data layers.
@@ -164,16 +165,3 @@ WE SAVE is built on open data available across all ASEAN nations. Scaling to new
 - Addresses the **2–4× disaster mortality gap** for persons with disabilities
 
 ---
-
-## Team
-
-**Pichaporn Ruamkonthong (Prae)**
-B.Sc. Statistics — Information Technology for Business, Chulalongkorn University
-
-AI Engineer Intern @ AltoTech Global · Data Science Intern @ Reckitt Benckiser
-Winner: CBS Financial Solution Challenge (UOB) · CAI Camp Gen 6 (CP All)
-Finalist: KBTG × Samsung Cybersecurity Hackathon
-
----
-
-*"A system that works for the most vulnerable works for everyone — because the curb cut was built for wheelchairs, but it serves us all."*
