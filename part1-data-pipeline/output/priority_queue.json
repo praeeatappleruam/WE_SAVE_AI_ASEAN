@@ -1,0 +1,109 @@
+[
+  {
+    "rank": 1,
+    "user_id": "user_001",
+    "name": "คุณยายสมศรี ทองดี",
+    "name_en": "Khun Yai Somsri Thongdi",
+    "age": 78,
+    "mobility_type": "wheelchair_manual",
+    "living_alone": true,
+    "health_conditions": [
+      "เบาหวาน",
+      "ความดันโลหิตสูง"
+    ],
+    "lat": 7.001,
+    "lon": 100.47,
+    "zone": "B3",
+    "checkin_status": "no_response",
+    "vulnerability_score": 85,
+    "water_depth_at_location_cm": 45,
+    "flood_risk": "high",
+    "emergency_contact": "081-234-5678",
+    "line_user_id": "Uabc123demo001"
+  },
+  {
+    "rank": 2,
+    "user_id": "user_002",
+    "name": "นายประยงค์ สุขใจ",
+    "name_en": "Nai Prayong Sukjai",
+    "age": 82,
+    "mobility_type": "bedridden",
+    "living_alone": false,
+    "health_conditions": [
+      "โรคหัวใจ",
+      "ไตวาย"
+    ],
+    "lat": 7.003,
+    "lon": 100.465,
+    "zone": "B2",
+    "checkin_status": "flagged",
+    "vulnerability_score": 75,
+    "water_depth_at_location_cm": 45,
+    "flood_risk": "high",
+    "emergency_contact": "082-345-6789",
+    "line_user_id": "Uabc123demo002"
+  },
+  {
+    "rank": 3,
+    "user_id": "user_005",
+    "name": "นายสมชาย หลีกภัย",
+    "name_en": "Nai Somchai Leekpai",
+    "age": 68,
+    "mobility_type": "wheelchair_electric",
+    "living_alone": true,
+    "health_conditions": [
+      "อัมพาต"
+    ],
+    "lat": 7.0,
+    "lon": 100.473,
+    "zone": "B3",
+    "checkin_status": "no_response",
+    "vulnerability_score": 67,
+    "water_depth_at_location_cm": 45,
+    "flood_risk": "high",
+    "emergency_contact": "084-567-8901",
+    "line_user_id": "Uabc123demo005"
+  },
+  {
+    "rank": 4,
+    "user_id": "user_003",
+    "name": "คุณยายบุญมี แก้วใส",
+    "name_en": "Khun Yai Boonmee Kaewsai",
+    "age": 71,
+    "mobility_type": "cane",
+    "living_alone": true,
+    "health_conditions": [
+      "ตาบอด"
+    ],
+    "lat": 7.006,
+    "lon": 100.478,
+    "zone": "C1",
+    "checkin_status": "ok",
+    "vulnerability_score": 65,
+    "water_depth_at_location_cm": 45,
+    "flood_risk": "high",
+    "emergency_contact": null,
+    "line_user_id": "Uabc123demo003"
+  },
+  {
+    "rank": 5,
+    "user_id": "user_004",
+    "name": "นางสาวมาลี ใจดี",
+    "name_en": "Nang Sao Mali Jaidee",
+    "age": 65,
+    "mobility_type": "walking",
+    "living_alone": false,
+    "health_conditions": [
+      "เบาหวาน"
+    ],
+    "lat": 7.012,
+    "lon": 100.472,
+    "zone": "A2",
+    "checkin_status": "ok",
+    "vulnerability_score": 28,
+    "water_depth_at_location_cm": 30,
+    "flood_risk": "high",
+    "emergency_contact": "083-456-7890",
+    "line_user_id": "Uabc123demo004"
+  }
+]

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WE SAVE — Rescue Command Center</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root {
+    --navy:    #0B1628;
+    --navy2:   #112240;
+    --navy3:   #1A3155;
+    --blue:    #2E6DB4;
+    --blue2:   #4A90D9;
+    --teal:    #00B4A6;
+    --teal2:   #00E5D4;
+    --red:     #E83A3A;
+    --red2:    #FF6B6B;
+    --amber:   #F5A623;
+    --green:   #27AE60;
+    --green2:  #2ECC71;
+    --text:    #E8EDF5;
+    --text2:   #8FA3BF;
+    --text3:   #566880;
+    --border:  #1E3A5A;
+    --border2: #2A4A6A;
+    --card:    #112240;
+    --card2:   #0F1E35;
+    --danger-bg: rgba(232,58,58,0.12);
+    --warn-bg:   rgba(245,166,35,0.12);
+    --ok-bg:     rgba(39,174,96,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER ─────────────────────────────────────── */
+  .header {
+    background: var(--navy2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+  .logo-whale { font-size: 22px; }
+  .logo-sub { font-size: 11px; color: var(--text2); font-weight: 400; letter-spacing: 0.5px; text-transform: uppercase; }
+  .disaster-banner {
+    flex: 1;
+    background: linear-gradient(90deg, rgba(232,58,58,0.15), rgba(232,58,58,0.05));
+    border: 1px solid rgba(232,58,58,0.3);
+    border-radius: 6px;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 1.2s infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.4)} }
+  .banner-text { font-size: 12px; font-weight: 600; color: var(--red2); letter-spacing: 0.3px; }
+  .banner-sub { font-size: 11px; color: var(--text2); margin-left: 4px; }
+  .header-time { font-size: 11px; color: var(--text2); white-space: nowrap; }
+
+  /* ── LAYOUT ─────────────────────────────────────── */
+  .main {
+    display: grid;
+    grid-template-columns: 260px 1fr 300px;
+    grid-template-rows: auto 1fr;
+    flex: 1;
+    overflow: hidden;
+    gap: 0;
+  }
+
+  /* ── STAT BAR ───────────────────────────────────── */
+  .stat-bar {
+    grid-column: 1 / -1;
+    background: var(--navy2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    min-width: 90px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .stat:hover { border-color: var(--blue2); }
+  .stat-n { font-size: 22px; font-weight: 700; line-height: 1; }
+  .stat-l { font-size: 10px; color: var(--text2); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.4px; text-align: center; }
+  .stat-n.red    { color: var(--red2); }
+  .stat-n.amber  { color: var(--amber); }
+  .stat-n.green  { color: var(--green2); }
+  .stat-n.teal   { color: var(--teal2); }
+  .stat-n.blue   { color: var(--blue2); }
+  .stat-divider { width: 1px; height: 40px; background: var(--border); margin: 0 4px; }
+
+  /* ── LEFT SIDEBAR ───────────────────────────────── */
+  .sidebar-left {
+    background: var(--card2);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .section-title {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  /* Water sensors */
+  .sensor-card {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+  }
+  .sensor-name { font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.3; }
+  .sensor-row { display: flex; justify-content: space-between; align-items: center; }
+  .sensor-level { font-size: 20px; font-weight: 700; }
+  .sensor-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 600; }
+  .badge-warning { background: rgba(245,166,35,0.2); color: var(--amber); border: 1px solid rgba(245,166,35,0.3); }
+  .badge-normal  { background: rgba(39,174,96,0.2);  color: var(--green2); border: 1px solid rgba(39,174,96,0.3); }
+  .badge-critical{ background: rgba(232,58,58,0.2);  color: var(--red2); border: 1px solid rgba(232,58,58,0.3); }
+  .sparkline { display: flex; gap: 2px; align-items: flex-end; height: 24px; margin-top: 8px; }
+  .spark-bar { flex: 1; border-radius: 2px 2px 0 0; background: var(--blue); opacity: 0.6; transition: opacity 0.2s; }
+  .spark-bar:last-child { opacity: 1; }
+
+  /* Flood zones */
+  .zone-card {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 5px;
+    border-left: 3px solid;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .zone-card:hover { background: var(--navy3); }
+  .zone-card.high   { border-color: var(--red); }
+  .zone-card.medium { border-color: var(--amber); }
+  .zone-card.low    { border-color: var(--green); }
+  .zone-name  { font-size: 11px; font-weight: 600; color: var(--text); }
+  .zone-depth { font-size: 10px; color: var(--text2); margin-top: 3px; }
+  .zone-blocked { font-size: 10px; color: var(--red2); margin-top: 2px; }
+
+  /* ── MAP ────────────────────────────────────────── */
+  .map-container {
+    position: relative;
+    background: var(--navy2);
+  }
+  #map { width: 100%; height: 100%; }
+  .map-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .legend {
+    background: rgba(11,22,40,0.92);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    backdrop-filter: blur(8px);
+  }
+  .legend-title { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text2); margin-bottom: 7px; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text); margin-bottom: 4px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .map-controls {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ctrl-btn {
+    background: rgba(11,22,40,0.92);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+  }
+  .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--teal); color: var(--teal2); }
+  .user-popup { font-family: 'Inter', sans-serif; min-width: 180px; }
+  .user-popup h3 { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #0B1628; }
+  .user-popup .tag { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin: 2px 2px 0 0; }
+
+  /* ── RIGHT SIDEBAR ──────────────────────────────── */
+  .sidebar-right {
+    background: var(--card2);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .pq-header {
+    padding: 14px 14px 8px;
+    border-bottom: 1px solid var(--border);
+    background: var(--navy2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-shrink: 0;
+  }
+  .pq-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .pq-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .pq-body { padding: 10px; flex: 1; }
+
+  .person-card {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+  .person-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+  .person-card.critical::before { background: var(--red); }
+  .person-card.high::before     { background: var(--amber); }
+  .person-card.medium::before   { background: var(--blue2); }
+  .person-card.low::before      { background: var(--green2); }
+  .person-card:hover { border-color: var(--blue2); transform: translateX(2px); }
+  .person-card.selected { border-color: var(--teal); }
+  .pc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .pc-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .pc-rank { font-size: 10px; font-weight: 700; color: var(--text3); }
+  .pc-score-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pc-score-bar { flex: 1; height: 5px; background: var(--border2); border-radius: 3px; overflow: hidden; }
+  .pc-score-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+  .pc-score-num { font-size: 12px; font-weight: 700; width: 28px; text-align: right; }
+  .pc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+  .pc-tag { font-size: 10px; padding: 2px 7px; border-radius: 10px; }
+  .tag-mobility  { background: rgba(46,109,180,0.25); color: #7AB4F5; }
+  .tag-health    { background: rgba(232,58,58,0.15); color: #FF8A8A; }
+  .tag-alone     { background: rgba(245,166,35,0.2); color: #FFCC70; }
+  .tag-status-no { background: rgba(232,58,58,0.2); color: var(--red2); }
+  .tag-status-ok { background: rgba(39,174,96,0.15); color: var(--green2); }
+  .tag-status-fl { background: rgba(245,166,35,0.2); color: var(--amber); }
+  .pc-depth { font-size: 11px; color: var(--text2); }
+  .pc-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .pc-btn {
+    flex: 1;
+    padding: 5px 0;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .pc-btn:hover { opacity: 0.85; }
+  .pc-btn.route  { background: var(--teal); color: var(--navy); }
+  .pc-btn.contact { background: var(--navy3); color: var(--text2); border: 1px solid var(--border2); }
+  .pc-btn.dispatch { background: var(--red); color: white; }
+
+  /* Route detail panel */
+  .route-panel {
+    background: var(--navy2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 0 10px 10px;
+  }
+  .route-panel-title { font-size: 11px; font-weight: 700; color: var(--teal2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .route-step { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px; font-size: 12px; color: var(--text2); }
+  .route-step-num { min-width: 18px; height: 18px; border-radius: 50%; background: var(--navy3); color: var(--text2); font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0px; }
+  .route-step.safe .route-step-num   { background: rgba(0,180,166,0.2); color: var(--teal2); }
+  .route-step.caution .route-step-num { background: rgba(245,166,35,0.2); color: var(--amber); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  /* Alert Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--navy2);
+    border: 1px solid var(--teal);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--teal2);
+    z-index: 9999;
+    animation: slideIn 0.3s ease;
+    max-width: 280px;
+  }
+  @keyframes slideIn { from{transform:translateX(20px);opacity:0} to{transform:translateX(0);opacity:1} }
+  .orca-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0,180,166,0.1);
+    border: 1px solid rgba(0,180,166,0.3);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--teal2);
+  }
+
+  .leaflet-container { background: #0d1f35; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <span class="logo-whale">🐋</span>
+    <div>
+      <div>WE SAVE</div>
+      <div class="logo-sub">Rescue Command Center</div>
+    </div>
+  </div>
+  <div class="disaster-banner">
+    <div class="pulse"></div>
+    <span class="banner-text">DISASTER MODE ACTIVE</span>
+    <span class="banner-sub">— Hat Yai Flood Alert · Nov 26, 2025</span>
+    <span class="banner-sub" style="margin-left:auto">Predicted depth: 45cm · ETA to peak: 6h</span>
+  </div>
+  <div class="orca-badge">🐋 Orca Bot Online</div>
+  <div class="header-time" id="clock">--:--:--</div>
+</div>
+
+<!-- STAT BAR -->
+<div class="main">
+<div class="stat-bar" style="grid-column:1/-1">
+  <div class="stat"><span class="stat-n red">5</span><span class="stat-l">Registered</span></div>
+  <div class="stat"><span class="stat-n red">2</span><span class="stat-l">No Response</span></div>
+  <div class="stat"><span class="stat-n amber">1</span><span class="stat-l">Flagged</span></div>
+  <div class="stat"><span class="stat-n green">2</span><span class="stat-l">Checked In</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><span class="stat-n red">9</span><span class="stat-l">Roads Blocked</span></div>
+  <div class="stat"><span class="stat-n amber">45cm</span><span class="stat-l">Max Depth</span></div>
+  <div class="stat"><span class="stat-n teal">4</span><span class="stat-l">Flood Zones</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><span class="stat-n blue">5</span><span class="stat-l">Shelters Open</span></div>
+  <div class="stat"><span class="stat-n green">3</span><span class="stat-l">Sensors Active</span></div>
+  <div style="margin-left:auto; display:flex; gap:8px; align-items:center">
+    <button onclick="triggerFloodAlert()" style="background:rgba(232,58,58,0.2);border:1px solid var(--red);border-radius:6px;padding:7px 14px;color:var(--red2);font-size:12px;font-weight:600;cursor:pointer;">
+      ⚡ Trigger Flood Alert
+    </button>
+    <button onclick="simulateSOS()" style="background:rgba(245,166,35,0.2);border:1px solid var(--amber);border-radius:6px;padding:7px 14px;color:var(--amber);font-size:12px;font-weight:600;cursor:pointer;">
+      🆘 Simulate SOS
+    </button>
+  </div>
+</div>
+
+<!-- LEFT SIDEBAR -->
+<div class="sidebar-left">
+
+  <div>
+    <div class="section-title">ThaiWater Sensors</div>
+    <div class="sensor-card">
+      <div class="sensor-name">U-Tapao River — Hat Yai Bridge</div>
+      <div class="sensor-row">
+        <span class="sensor-level" style="color:var(--amber)">3.85m</span>
+        <span class="sensor-badge badge-warning">⚠ WARNING</span>
+      </div>
+      <div style="font-size:10px;color:var(--text2);margin-top:4px">↑ Rising · Warning: 3.50m · Critical: 4.20m</div>
+      <div class="sparkline" id="spark1"></div>
+    </div>
+    <div class="sensor-card">
+      <div class="sensor-name">Klong U-Tapao — Phetkasem Rd</div>
+      <div class="sensor-row">
+        <span class="sensor-level" style="color:var(--green2)">2.20m</span>
+        <span class="sensor-badge badge-normal">✓ NORMAL</span>
+      </div>
+      <div style="font-size:10px;color:var(--text2);margin-top:4px">↑ Rising · Warning: 2.50m</div>
+      <div class="sparkline" id="spark2"></div>
+    </div>
+    <div class="sensor-card">
+      <div class="sensor-name">Southern Canal — Songkhla Rd</div>
+      <div class="sensor-row">
+        <span class="sensor-level" style="color:var(--amber)">4.10m</span>
+        <span class="sensor-badge badge-warning">⚠ WARNING</span>
+      </div>
+      <div style="font-size:10px;color:var(--text2);margin-top:4px">→ Stable · Warning: 3.80m · Critical: 4.50m</div>
+      <div class="sparkline" id="spark3"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-title">GISDRA Flood Zones</div>
+    <div class="zone-card high" onclick="flyToZone(7.002, 100.468, 'U-Tapao Corridor')">
+      <div class="zone-name">🔴 U-Tapao River Corridor</div>
+      <div class="zone-depth">Depth: 45cm · Probability: 92%</div>
+      <div class="zone-blocked">4 roads blocked · GISDRA barriers active</div>
+    </div>
+    <div class="zone-card high" onclick="flyToZone(7.007, 100.476, 'City Center')">
+      <div class="zone-name">🔴 Hat Yai City Center</div>
+      <div class="zone-depth">Depth: 30cm · Probability: 78%</div>
+      <div class="zone-blocked">3 roads blocked</div>
+    </div>
+    <div class="zone-card medium" onclick="flyToZone(6.991, 100.472, 'Southern Lowlands')">
+      <div class="zone-name">🟡 Southern Lowlands</div>
+      <div class="zone-depth">Depth: 18cm · Probability: 55%</div>
+      <div class="zone-blocked">2 roads blocked</div>
+    </div>
+    <div class="zone-card low" onclick="flyToZone(7.019, 100.475, 'Northern Area')">
+      <div class="zone-name">🟢 Northern Elevated Area (Safe Zone)</div>
+      <div class="zone-depth">Depth: 0cm · Probability: 8%</div>
+      <div class="zone-depth" style="color:var(--green2)">No roads blocked — Safe zone</div>
+    </div>
+    <div style="font-size:10px;color:var(--text3);margin-top:6px;text-align:center">
+      Source: GISDRA · Updated AM/PM during flood events
+    </div>
+  </div>
+
+  <div>
+    <div class="section-title">Shelters</div>
+    <div id="shelter-list"></div>
+  </div>
+
+</div>
+
+<!-- MAP -->
+<div class="map-container">
+  <div id="map"></div>
+  <div class="map-overlay">
+    <div class="legend">
+      <div class="legend-title">Map Legend</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E83A3A"></div>Stranded / SOS</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#27AE60"></div>Confirmed safe</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F5A623"></div>Flagged / no response</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#00B4A6;border-radius:4px;width:14px;height:10px"></div>Shelter</div>
+      <div class="legend-item"><div style="width:14px;height:4px;background:rgba(232,58,58,0.5);border-radius:2px"></div>Flood zone HIGH</div>
+      <div class="legend-item"><div style="width:14px;height:4px;background:rgba(245,166,35,0.5);border-radius:2px"></div>Flood zone MED</div>
+    </div>
+  </div>
+  <div class="map-controls">
+    <button class="ctrl-btn active" onclick="toggleLayer('users',this)">👥 Persons</button>
+    <button class="ctrl-btn active" onclick="toggleLayer('shelters',this)">🏠 Shelters</button>
+    <button class="ctrl-btn active" onclick="toggleLayer('floods',this)">🌊 Flood Zones</button>
+    <button class="ctrl-btn" onclick="recenterMap()">🎯 Recenter</button>
+  </div>
+</div>
+
+<!-- RIGHT SIDEBAR — PRIORITY QUEUE -->
+<div class="sidebar-right">
+  <div class="pq-header">
+    <div class="pq-title">Priority Rescue Queue</div>
+    <div class="pq-sub">Ranked by vulnerability score · Fuzzy Logic AI</div>
+  </div>
+  <div class="pq-body" id="pq-body"></div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ── DATA ────────────────────────────────────────────────────
+const USERS = [
+  {rank:1,user_id:"user_001",name:"Khun Yai Somsri Thongdi",name_en:"Khun Yai Somsri Thongdi",age:78,mobility_type:"wheelchair_manual",living_alone:true,health_conditions:["Diabetes","Hypertension"],lat:7.001,lon:100.470,zone:"B3",checkin_status:"no_response",vulnerability_score:85,water_depth_at_location_cm:45,flood_risk:"high",emergency_contact:"081-234-5678"},
+  {rank:2,user_id:"user_002",name:"Nai Prayong Sukjai",name_en:"Nai Prayong Sukjai",age:82,mobility_type:"bedridden",living_alone:false,health_conditions:["Heart Disease","Kidney Failure"],lat:7.003,lon:100.465,zone:"B2",checkin_status:"flagged",vulnerability_score:75,water_depth_at_location_cm:45,flood_risk:"high",emergency_contact:"082-345-6789"},
+  {rank:3,user_id:"user_005",name:"Nai Somchai Leekpai",name_en:"Nai Somchai Leekpai",age:68,mobility_type:"wheelchair_electric",living_alone:true,health_conditions:["Paralysis"],lat:7.000,lon:100.473,zone:"B3",checkin_status:"no_response",vulnerability_score:67,water_depth_at_location_cm:45,flood_risk:"high",emergency_contact:"084-567-8901"},
+  {rank:4,user_id:"user_003",name:"Khun Yai Boonmee Kaewsai",name_en:"Khun Yai Boonmee Kaewsai",age:71,mobility_type:"cane",living_alone:true,health_conditions:["Visually Impaired"],lat:7.006,lon:100.478,zone:"C1",checkin_status:"ok",vulnerability_score:65,water_depth_at_location_cm:45,flood_risk:"high",emergency_contact:null},
+  {rank:5,user_id:"user_004",name:"Nang Sao Mali Jaidee",name_en:"Nang Sao Mali Jaidee",age:65,mobility_type:"walking",living_alone:false,health_conditions:["Diabetes"],lat:7.012,lon:100.472,zone:"A2",checkin_status:"ok",vulnerability_score:28,water_depth_at_location_cm:30,flood_risk:"medium",emergency_contact:"083-456-7890"},
+];
+
+const SHELTERS = [
+  {id:"s1",name:"Hat Yai Wittayalai School",name_en:"Hat Yai Wittayalai School",lat:7.008,lon:100.473,wheelchair_accessible:true,has_medical:true,capacity:500,current_occupancy:0},
+  {id:"s2",name:"Wat Hat Yai Nai Temple",name_en:"Wat Hat Yai Nai",lat:7.003,lon:100.477,wheelchair_accessible:true,has_medical:false,capacity:300,current_occupancy:0},
+  {id:"s3",name:"Songkhla Government Center",name_en:"Songkhla Government Center",lat:7.015,lon:100.468,wheelchair_accessible:true,has_medical:true,capacity:800,current_occupancy:0},
+  {id:"s4",name:"Maha Vajiravudh School",name_en:"Maha Vajiravudh School",lat:7.012,lon:100.480,wheelchair_accessible:false,has_medical:false,capacity:400,current_occupancy:0},
+  {id:"s5",name:"Prince of Songkla University",name_en:"Prince of Songkla University",lat:7.007,lon:100.499,wheelchair_accessible:true,has_medical:true,capacity:1000,current_occupancy:0},
+];
+
+const ROUTES = {
+  user_001: ["Walk along Chaiyong Road 200m ⚠️ Shallow water","Turn right onto Soi 5 — 150m","Arrive: Wat Hat Yai Nai Temple (wheelchair ✓) ✅"],
+  user_002: ["Requires ambulance — stretcher-compatible route","Along Niphat Uthit 1 Road — 300m","Arrive: Hat Yai Wittayalai School (medical support ✓) ✅"],
+  user_003: ["Walk along Niphat Uthit 2 Road — 200m","Turn left onto Soi 8 — 300m","Arrive: Wat Hat Yai Nai Temple (audio guide on) ✅"],
+  user_004: ["Walk along Saneha Nukhun Road — 400m","Continue on Rat Uthit Road — 200m","Arrive: Hat Yai Wittayalai School ✅"],
+  user_005: ["Walk along Chaiyong Road 180m ⚠️ Shallow water","Turn left onto Soi 3 — 200m","Arrive: Wat Hat Yai Nai Temple (wheelchair electric ✓) ✅"],
+};
+
+const FLOOD_ZONES = [
+  {name:"U-Tapao Corridor",risk:"high",bounds:[[6.997,100.458],[7.008,100.478]],color:"#E83A3A",opacity:0.2},
+  {name:"City Center",risk:"high",bounds:[[7.002,100.468],[7.012,100.483]],color:"#E83A3A",opacity:0.15},
+  {name:"Southern Lowlands",risk:"medium",bounds:[[6.985,100.455],[6.998,100.490]],color:"#F5A623",opacity:0.12},
+  {name:"Northern Area",risk:"low",bounds:[[7.013,100.458],[7.025,100.492]],color:"#27AE60",opacity:0.08},
+];
+
+const MOBILITY_ICONS = {
+  wheelchair_manual: "♿",wheelchair_electric:"🦽",bedridden:"🛏️",cane:"🦯",walking:"🚶",
+};
+const MOBILITY_LABELS = {
+  wheelchair_manual:"Wheelchair (manual)",wheelchair_electric:"Wheelchair (electric)",
+  bedridden:"Bedridden — requires ambulance",cane:"Walking cane",walking:"Walking",
+};
+
+// ── STATE ──────────────────────────────────────────────────
+let selectedUser = null;
+let markers = {users:{},shelters:{},floods:{}};
+let layers = {users:true,shelters:true,floods:true};
+let map, userLayerGroup, shelterLayerGroup, floodLayerGroup;
+
+// ── MAP INIT ────────────────────────────────────────────────
+function initMap() {
+  map = L.map('map', {
+    center: [7.005, 100.473],
+    zoom: 14,
+    zoomControl: true,
+  });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap © CARTO',
+    subdomains: 'abcd', maxZoom: 19,
+  }).addTo(map);
+
+  floodLayerGroup   = L.layerGroup().addTo(map);
+  shelterLayerGroup = L.layerGroup().addTo(map);
+  userLayerGroup    = L.layerGroup().addTo(map);
+
+  // Draw flood zones
+  FLOOD_ZONES.forEach(zone => {
+    const rect = L.rectangle(zone.bounds, {
+      color: zone.color,
+      weight: 1,
+      fillColor: zone.color,
+      fillOpacity: zone.opacity,
+    }).addTo(floodLayerGroup);
+    rect.bindTooltip(`${zone.name} (${zone.risk.toUpperCase()})`, {className:'leaflet-tooltip-custom'});
+  });
+
+  // Draw shelters
+  SHELTERS.forEach(s => {
+    const icon = L.divIcon({
+      html: `<div style="background:#00B4A6;border:2px solid #fff;border-radius:4px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;">🏠</div>`,
+      iconSize: [24,24], iconAnchor: [12,12], className: '',
+    });
+    const m = L.marker([s.lat, s.lon], {icon}).addTo(shelterLayerGroup);
+    m.bindPopup(`<div class="user-popup"><h3>${s.name}</h3><p style="font-size:11px;color:#666">${s.name_en}</p><br><span class="tag" style="background:${s.wheelchair_accessible?'#d4edda':'#f8d7da'};color:${s.wheelchair_accessible?'#155724':'#721c24'};border-radius:4px;padding:2px 6px;font-size:10px">${s.wheelchair_accessible?'♿ Wheelchair OK':'No wheelchair access'}</span> <span class="tag" style="background:#d1ecf1;color:#0c5460;border-radius:4px;padding:2px 6px;font-size:10px">${s.has_medical?'🏥 Medical':'No medical'}</span><br><br><span style="font-size:11px">Capacity: ${s.capacity - s.current_occupancy} remaining</span></div>`);
+  });
+
+  // Draw users
+  USERS.forEach(u => drawUserMarker(u));
+}
+
+function drawUserMarker(u) {
+  const color = u.checkin_status === 'ok' ? '#27AE60' :
+                u.checkin_status === 'flagged' ? '#F5A623' : '#E83A3A';
+  const icon = L.divIcon({
+    html: `<div style="position:relative">
+      <div style="background:${color};border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 0 8px ${color}66">${MOBILITY_ICONS[u.mobility_type]||'👤'}</div>
+      ${u.checkin_status!=='ok'?`<div style="position:absolute;top:-3px;right:-3px;width:10px;height:10px;background:${color};border-radius:50%;border:1.5px solid #fff;animation:pulse 1.2s infinite"></div>`:''}
+      <div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:rgba(11,22,40,0.85);border:1px solid ${color};border-radius:3px;padding:1px 5px;font-size:9px;color:${color};font-weight:600;white-space:nowrap">#${u.rank} ${u.vulnerability_score}</div>
+    </div>`,
+    iconSize:[28,28], iconAnchor:[14,14], className:'',
+  });
+  const m = L.marker([u.lat, u.lon], {icon}).addTo(userLayerGroup);
+  m.on('click', () => selectUser(u.user_id));
+  m.bindTooltip(`${u.name} · Score: ${u.vulnerability_score}`, {direction:'top'});
+  markers.users[u.user_id] = m;
+}
+
+// ── PRIORITY QUEUE ──────────────────────────────────────────
+function renderPQ() {
+  const body = document.getElementById('pq-body');
+  body.innerHTML = '';
+
+  USERS.forEach(u => {
+    const priority = u.vulnerability_score >= 80 ? 'critical' :
+                     u.vulnerability_score >= 60 ? 'high' :
+                     u.vulnerability_score >= 40 ? 'medium' : 'low';
+    const scoreColor = u.vulnerability_score >= 80 ? 'var(--red2)' :
+                       u.vulnerability_score >= 60 ? 'var(--amber)' :
+                       u.vulnerability_score >= 40 ? 'var(--blue2)' : 'var(--green2)';
+    const statusClass = u.checkin_status === 'ok' ? 'tag-status-ok' :
+                        u.checkin_status === 'flagged' ? 'tag-status-fl' : 'tag-status-no';
+    const statusLabel = u.checkin_status === 'ok' ? '✓ Checked in' :
+                        u.checkin_status === 'flagged' ? '⚠ Flagged' : '✗ No response';
+
+    const card = document.createElement('div');
+    card.className = `person-card ${priority}`;
+    card.id = `card-${u.user_id}`;
+    card.innerHTML = `
+      <div class="pc-top">
+        <div>
+          <div class="pc-name">${u.name}</div>
+          <div style="font-size:11px;color:var(--text2)">${u.name_en} · Age ${u.age}</div>
+        </div>
+        <div class="pc-rank">#${u.rank}</div>
+      </div>
+      <div class="pc-score-row">
+        <div class="pc-score-bar"><div class="pc-score-fill" style="width:${u.vulnerability_score}%;background:${scoreColor}"></div></div>
+        <div class="pc-score-num" style="color:${scoreColor}">${u.vulnerability_score}</div>
+      </div>
+      <div class="pc-tags">
+        <span class="pc-tag tag-mobility">${MOBILITY_ICONS[u.mobility_type]} ${MOBILITY_LABELS[u.mobility_type]}</span>
+        ${u.living_alone?`<span class="pc-tag tag-alone">🏠 Lives alone</span>`:''}
+        ${u.health_conditions.map(h=>`<span class="pc-tag tag-health">${h}</span>`).join('')}
+        <span class="pc-tag ${statusClass}">${statusLabel}</span>
+      </div>
+      <div class="pc-depth">
+        🌊 Water depth: <strong style="color:${u.water_depth_at_location_cm>30?'var(--red2)':'var(--amber)'}">${u.water_depth_at_location_cm}cm</strong>
+        · Zone ${u.zone}
+        ${u.emergency_contact?`· 📞 ${u.emergency_contact}`:'· No contact'}
+      </div>
+      <div class="pc-actions">
+        <button class="pc-btn route" onclick="showRoute('${u.user_id}')">🗺 Show Route</button>
+        <button class="pc-btn dispatch" onclick="dispatch('${u.user_id}')">🚨 Dispatch</button>
+      </div>
+    `;
+    card.addEventListener('click', (e) => {
+      if(!e.target.classList.contains('pc-btn')) selectUser(u.user_id);
+    });
+    body.appendChild(card);
+  });
+}
+
+// ── SHELTERS SIDEBAR ────────────────────────────────────────
+function renderShelters() {
+  const list = document.getElementById('shelter-list');
+  SHELTERS.forEach(s => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:var(--card);border:1px solid var(--border2);border-radius:7px;padding:8px 10px;margin-bottom:5px;font-size:11px;cursor:pointer';
+    div.innerHTML = `
+      <div style="font-weight:600;color:var(--text);margin-bottom:3px">${s.name}</div>
+      <div style="color:var(--text2)">${s.wheelchair_accessible?'♿':'✗'} wheelchair · ${s.has_medical?'🏥 medical':'no medical'} · ${s.capacity} cap</div>
+    `;
+    div.onclick = () => { map.flyTo([s.lat, s.lon], 16); };
+    list.appendChild(div);
+  });
+}
+
+// ── INTERACTIONS ────────────────────────────────────────────
+function selectUser(userId) {
+  selectedUser = userId;
+  const u = USERS.find(u => u.user_id === userId);
+  if (!u) return;
+
+  // Highlight card
+  document.querySelectorAll('.person-card').forEach(c => c.classList.remove('selected'));
+  const card = document.getElementById(`card-${userId}`);
+  if (card) { card.classList.add('selected'); card.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+
+  // Fly to user on map
+  map.flyTo([u.lat, u.lon], 16, {duration:1});
+
+  // Open marker popup
+  const m = markers.users[userId];
+  if (m) m.openPopup();
+}
+
+function showRoute(userId) {
+  const u = USERS.find(u => u.user_id === userId);
+  const steps = ROUTES[userId] || [];
+
+  // Remove existing route panel
+  const existing = document.getElementById(`route-${userId}`);
+  if (existing) { existing.remove(); return; }
+
+  const panel = document.createElement('div');
+  panel.className = 'route-panel';
+  panel.id = `route-${userId}`;
+  panel.innerHTML = `
+    <div class="route-panel-title">🗺 Safe Route · ${u.name_en}</div>
+    <div style="font-size:10px;color:var(--text3);margin-bottom:8px">${MOBILITY_LABELS[u.mobility_type]} · Fuzzy Logic — personalized for this user</div>
+    ${steps.map((s,i) => {
+      const cls = s.includes('⚠️') ? 'caution' : 'safe';
+      return `<div class="route-step ${cls}"><div class="route-step-num">${i+1}</div><div>${s}</div></div>`;
+    }).join('')}
+  `;
+
+  const card = document.getElementById(`card-${userId}`);
+  card.parentNode.insertBefore(panel, card.nextSibling);
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  // Draw route line on map
+  const shelter = SHELTERS[0];
+  const routeLine = L.polyline([[u.lat,u.lon],[u.lat+0.003,u.lon+0.002],[shelter.lat,shelter.lon]], {
+    color: '#00E5D4', weight: 3, opacity: 0.8, dashArray: '8 4',
+  }).addTo(map);
+  panel._routeLine = routeLine;
+
+  selectUser(userId);
+}
+
+function dispatch(userId) {
+  const u = USERS.find(u => u.user_id === userId);
+  showToast(`🚨 Dispatch sent for ${u.name_en} · Rescue team notified · Priority #${u.rank}`);
+}
+
+function triggerFloodAlert() {
+  showToast(`⚡ Flood alert triggered for Zone B3 · Orca sending LINE alerts to 2 users · IMMEDIATE priority`);
+  // Flash the pulse
+  document.querySelector('.pulse').style.animation = 'pulse 0.3s infinite';
+}
+
+function simulateSOS() {
+  const u = USERS[0];
+  showToast(`🆘 SOS received from ${u.name_en} · Zone B3 · score=${u.vulnerability_score} · Added to priority queue`);
+  // Add a flashing marker
+  const icon = L.divIcon({
+    html: `<div style="background:#E83A3A;border:3px solid #fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:16px;animation:pulse 0.6s infinite;box-shadow:0 0 16px #E83A3A">🆘</div>`,
+    iconSize:[32,32],iconAnchor:[16,16],className:'',
+  });
+  L.marker([u.lat+0.001,u.lon+0.001],{icon}).addTo(map).bindPopup('SOS SIGNAL RECEIVED');
+  map.flyTo([u.lat,u.lon],16);
+}
+
+function flyToZone(lat, lon, name) {
+  map.flyTo([lat, lon], 15, {duration:1});
+  showToast(`🌊 Zoomed to: ${name}`);
+}
+
+function toggleLayer(type, btn) {
+  layers[type] = !layers[type];
+  btn.classList.toggle('active', layers[type]);
+  const lg = type==='users' ? userLayerGroup : type==='shelters' ? shelterLayerGroup : floodLayerGroup;
+  layers[type] ? map.addLayer(lg) : map.removeLayer(lg);
+}
+
+function recenterMap() {
+  map.flyTo([7.005, 100.473], 14, {duration:1});
+}
+
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+// ── SPARKLINES ──────────────────────────────────────────────
+function drawSparkline(id, data) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const max = Math.max(...data);
+  const min = Math.min(...data);
+  data.forEach((v, i) => {
+    const bar = document.createElement('div');
+    const pct = max===min ? 50 : ((v-min)/(max-min))*100;
+    bar.className = 'spark-bar';
+    bar.style.height = `${Math.max(20, pct)}%`;
+    bar.style.background = v >= max*0.9 ? '#F5A623' : '#4A90D9';
+    el.appendChild(bar);
+  });
+}
+
+// ── CLOCK ───────────────────────────────────────────────────
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString('th-TH', {hour12:false});
+}
+
+// ── INIT ────────────────────────────────────────────────────
+initMap();
+renderPQ();
+renderShelters();
+
+drawSparkline('spark1', [2.1,2.3,2.5,2.8,3.1,3.4,3.6,3.75,3.82,3.85]);
+drawSparkline('spark2', [1.2,1.3,1.5,1.6,1.8,1.9,2.0,2.1,2.15,2.20]);
+drawSparkline('spark3', [3.5,3.6,3.7,3.8,3.9,4.0,4.05,4.08,4.10,4.10]);
+
+updateClock();
+setInterval(updateClock, 1000);
+
+// Auto-select first user after load
+setTimeout(() => selectUser('user_001'), 500);
+</script>
+</body>
+</html>

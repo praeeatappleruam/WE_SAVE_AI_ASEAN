@@ -1,0 +1,388 @@
+[
+  {
+    "user_id": "user_001",
+    "user_name": "คุณยายสมศรี ทองดี",
+    "mobility_type": "wheelchair_manual",
+    "generated_at": "2025-11-26T06:30:00",
+    "valid_for_hours": 12,
+    "destination": {
+      "name": "วัดหาดใหญ่ใน",
+      "name_en": "Wat Hat Yai Nai",
+      "lat": 7.003,
+      "lon": 100.477,
+      "wheelchair_accessible": true,
+      "distance_m": 804,
+      "has_medical": false
+    },
+    "route_summary": {
+      "segments": 0,
+      "total_distance_m": 0,
+      "avg_safety_score": 0,
+      "estimated_time_min": 0
+    },
+    "route_segments": [],
+    "step_by_step_thai": [
+      "1. ถึง วัดหาดใหญ่ใน (Shelter) ✅"
+    ],
+    "emergency_contacts": {
+      "กู้ภัยหาดใหญ่": "1784",
+      "อปพร. เทศบาล": "074-200-999",
+      "อสม. ประจำพื้นที่": "086-100-2345",
+      "โรงพยาบาลหาดใหญ่": "074-273-200"
+    }
+  },
+  {
+    "user_id": "user_002",
+    "user_name": "นายประยงค์ สุขใจ",
+    "mobility_type": "bedridden",
+    "generated_at": "2025-11-26T06:30:00",
+    "valid_for_hours": 12,
+    "destination": {
+      "name": "โรงเรียนหาดใหญ่วิทยาลัย",
+      "name_en": "Hat Yai Wittayalai School",
+      "lat": 7.008,
+      "lon": 100.473,
+      "wheelchair_accessible": true,
+      "distance_m": 1043,
+      "has_medical": true
+    },
+    "route_summary": {
+      "segments": 0,
+      "total_distance_m": 0,
+      "avg_safety_score": 0,
+      "estimated_time_min": 0
+    },
+    "route_segments": [],
+    "step_by_step_thai": [
+      "1. ถึง โรงเรียนหาดใหญ่วิทยาลัย (Shelter) ✅"
+    ],
+    "emergency_contacts": {
+      "กู้ภัยหาดใหญ่": "1784",
+      "อปพร. เทศบาล": "074-200-999",
+      "อสม. ประจำพื้นที่": "086-100-2345",
+      "โรงพยาบาลหาดใหญ่": "074-273-200"
+    }
+  },
+  {
+    "user_id": "user_003",
+    "user_name": "คุณยายบุญมี แก้วใส",
+    "mobility_type": "cane",
+    "generated_at": "2025-11-26T06:30:00",
+    "valid_for_hours": 12,
+    "destination": {
+      "name": "วัดหาดใหญ่ใน",
+      "name_en": "Wat Hat Yai Nai",
+      "lat": 7.003,
+      "lon": 100.477,
+      "wheelchair_accessible": true,
+      "distance_m": 351,
+      "has_medical": false
+    },
+    "route_summary": {
+      "segments": 8,
+      "total_distance_m": 2454,
+      "avg_safety_score": 53.6,
+      "estimated_time_min": 61
+    },
+    "route_segments": [
+      {
+        "road_id": "road_0027",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "length_m": 459.9,
+        "slope_pct": 3.51,
+        "flood_risk": "medium",
+        "start_lat": 7.005,
+        "start_lon": 100.479667,
+        "end_lat": 7.005,
+        "end_lon": 100.483833
+      },
+      {
+        "road_id": "road_0106",
+        "road_name": "Soi 62",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "length_m": 153.3,
+        "slope_pct": 4.82,
+        "flood_risk": "medium",
+        "start_lat": 7.006921,
+        "start_lon": 100.485594,
+        "end_lat": 7.0083,
+        "end_lon": 100.485594
+      },
+      {
+        "road_id": "road_0103",
+        "road_name": "Soi 93",
+        "safety_score": 63.09,
+        "label": "SAFE",
+        "length_m": 218.5,
+        "slope_pct": 2.09,
+        "flood_risk": "low",
+        "start_lat": 7.002318,
+        "start_lon": 100.487583,
+        "end_lat": 7.003713,
+        "end_lon": 100.488978
+      },
+      {
+        "road_id": "road_0131",
+        "road_name": "Soi 56",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "length_m": 409.5,
+        "slope_pct": 1.64,
+        "flood_risk": "medium",
+        "start_lat": 7.002972,
+        "start_lon": 100.485454,
+        "end_lat": 7.002972,
+        "end_lon": 100.489164
+      },
+      {
+        "road_id": "road_0087",
+        "road_name": "Soi 1",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "length_m": 423.6,
+        "slope_pct": 3.5,
+        "flood_risk": "low",
+        "start_lat": 7.001021,
+        "start_lon": 100.488562,
+        "end_lat": 7.001021,
+        "end_lon": 100.4924
+      },
+      {
+        "road_id": "road_0078",
+        "road_name": "Soi 60",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "length_m": 211.0,
+        "slope_pct": 2.0,
+        "flood_risk": "low",
+        "start_lat": 7.001619,
+        "start_lon": 100.491183,
+        "end_lat": 7.001619,
+        "end_lon": 100.493094
+      },
+      {
+        "road_id": "road_0123",
+        "road_name": "Soi 54",
+        "safety_score": 65.38,
+        "label": "SAFE",
+        "length_m": 278.6,
+        "slope_pct": 3.52,
+        "flood_risk": "low",
+        "start_lat": 7.000809,
+        "start_lon": 100.494797,
+        "end_lat": 7.000809,
+        "end_lon": 100.497321
+      },
+      {
+        "road_id": "road_0081",
+        "road_name": "Soi 84",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "length_m": 299.1,
+        "slope_pct": 2.94,
+        "flood_risk": "low",
+        "start_lat": 7.003395,
+        "start_lon": 100.493332,
+        "end_lat": 7.005304,
+        "end_lon": 100.495241
+      }
+    ],
+    "step_by_step_thai": [
+      "1. เดินตามถนนRat Uthit 200 Pi Road 0.5 กิโลเมตร (น้ำตื้น — ระวัง)",
+      "2. เดินตามถนนSoi 62 0.2 กิโลเมตร (น้ำตื้น — ระวัง)",
+      "3. เดินตามถนนSoi 93 0.2 กิโลเมตร",
+      "4. เดินตามถนนSoi 56 0.4 กิโลเมตร (น้ำตื้น — ระวัง)",
+      "5. เดินตามถนนSoi 1 0.4 กิโลเมตร",
+      "6. เดินตามถนนSoi 60 0.2 กิโลเมตร",
+      "7. เดินตามถนนSoi 54 0.3 กิโลเมตร",
+      "8. เดินตามถนนSoi 84 0.3 กิโลเมตร",
+      "9. ถึง วัดหาดใหญ่ใน (Shelter) ✅"
+    ],
+    "emergency_contacts": {
+      "กู้ภัยหาดใหญ่": "1784",
+      "อปพร. เทศบาล": "074-200-999",
+      "อสม. ประจำพื้นที่": "086-100-2345",
+      "โรงพยาบาลหาดใหญ่": "074-273-200"
+    }
+  },
+  {
+    "user_id": "user_004",
+    "user_name": "นางสาวมาลี ใจดี",
+    "mobility_type": "walking",
+    "generated_at": "2025-11-26T06:30:00",
+    "valid_for_hours": 12,
+    "destination": {
+      "name": "โรงเรียนหาดใหญ่วิทยาลัย",
+      "name_en": "Hat Yai Wittayalai School",
+      "lat": 7.008,
+      "lon": 100.473,
+      "wheelchair_accessible": true,
+      "distance_m": 458,
+      "has_medical": true
+    },
+    "route_summary": {
+      "segments": 8,
+      "total_distance_m": 2506,
+      "avg_safety_score": 57.1,
+      "estimated_time_min": 63
+    },
+    "route_segments": [
+      {
+        "road_id": "road_0037",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "length_m": 413.9,
+        "slope_pct": 5.83,
+        "flood_risk": "medium",
+        "start_lat": 7.015,
+        "start_lon": 100.47375,
+        "end_lat": 7.015,
+        "end_lon": 100.4775
+      },
+      {
+        "road_id": "road_0109",
+        "road_name": "Soi 80",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "length_m": 414.3,
+        "slope_pct": 6.3,
+        "flood_risk": "low",
+        "start_lat": 7.014925,
+        "start_lon": 100.472595,
+        "end_lat": 7.01865,
+        "end_lon": 100.472595
+      },
+      {
+        "road_id": "road_0124",
+        "road_name": "Soi 58",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "length_m": 207.9,
+        "slope_pct": 4.9,
+        "flood_risk": "low",
+        "start_lat": 7.01654,
+        "start_lon": 100.468596,
+        "end_lat": 7.017867,
+        "end_lon": 100.469923
+      },
+      {
+        "road_id": "road_0041",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 62.5,
+        "label": "SAFE",
+        "length_m": 327.3,
+        "slope_pct": 4.26,
+        "flood_risk": "low",
+        "start_lat": 7.017143,
+        "start_lon": 100.465714,
+        "end_lat": 7.014286,
+        "end_lon": 100.466429
+      },
+      {
+        "road_id": "road_0042",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "length_m": 327.3,
+        "slope_pct": 4.94,
+        "flood_risk": "medium",
+        "start_lat": 7.014286,
+        "start_lon": 100.466429,
+        "end_lat": 7.011429,
+        "end_lon": 100.467143
+      },
+      {
+        "road_id": "road_0094",
+        "road_name": "Soi 40",
+        "safety_score": 50.56,
+        "label": "CAUTION",
+        "length_m": 309.4,
+        "slope_pct": 5.59,
+        "flood_risk": "low",
+        "start_lat": 7.014608,
+        "start_lon": 100.463879,
+        "end_lat": 7.016584,
+        "end_lon": 100.465855
+      },
+      {
+        "road_id": "road_0040",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "length_m": 327.3,
+        "slope_pct": 6.98,
+        "flood_risk": "low",
+        "start_lat": 7.02,
+        "start_lon": 100.465,
+        "end_lat": 7.017143,
+        "end_lon": 100.465714
+      },
+      {
+        "road_id": "road_0110",
+        "road_name": "Soi 21",
+        "safety_score": 75.81,
+        "label": "SAFE",
+        "length_m": 179.1,
+        "slope_pct": 2.41,
+        "flood_risk": "low",
+        "start_lat": 7.021113,
+        "start_lon": 100.465519,
+        "end_lat": 7.022256,
+        "end_lon": 100.466662
+      }
+    ],
+    "step_by_step_thai": [
+      "1. เดินตามถนนSaneha Nukhun Road 0.4 กิโลเมตร (น้ำตื้น — ระวัง)",
+      "2. เดินตามถนนSoi 80 0.4 กิโลเมตร",
+      "3. เดินตามถนนSoi 58 0.2 กิโลเมตร",
+      "4. เดินตามถนนKanchanawanit Road 0.3 กิโลเมตร",
+      "5. เดินตามถนนKanchanawanit Road 0.3 กิโลเมตร (น้ำตื้น — ระวัง)",
+      "6. เดินตามถนนSoi 40 0.3 กิโลเมตร",
+      "7. เดินตามถนนKanchanawanit Road 0.3 กิโลเมตร",
+      "8. เดินตามถนนSoi 21 0.2 กิโลเมตร",
+      "9. ถึง โรงเรียนหาดใหญ่วิทยาลัย (Shelter) ✅"
+    ],
+    "emergency_contacts": {
+      "กู้ภัยหาดใหญ่": "1784",
+      "อปพร. เทศบาล": "074-200-999",
+      "อสม. ประจำพื้นที่": "086-100-2345",
+      "โรงพยาบาลหาดใหญ่": "074-273-200"
+    }
+  },
+  {
+    "user_id": "user_005",
+    "user_name": "นายสมชาย หลีกภัย",
+    "mobility_type": "wheelchair_electric",
+    "generated_at": "2025-11-26T06:30:00",
+    "valid_for_hours": 12,
+    "destination": {
+      "name": "วัดหาดใหญ่ใน",
+      "name_en": "Wat Hat Yai Nai",
+      "lat": 7.003,
+      "lon": 100.477,
+      "wheelchair_accessible": true,
+      "distance_m": 553,
+      "has_medical": false
+    },
+    "route_summary": {
+      "segments": 0,
+      "total_distance_m": 0,
+      "avg_safety_score": 0,
+      "estimated_time_min": 0
+    },
+    "route_segments": [],
+    "step_by_step_thai": [
+      "1. ถึง วัดหาดใหญ่ใน (Shelter) ✅"
+    ],
+    "emergency_contacts": {
+      "กู้ภัยหาดใหญ่": "1784",
+      "อปพร. เทศบาล": "074-200-999",
+      "อสม. ประจำพื้นที่": "086-100-2345",
+      "โรงพยาบาลหาดใหญ่": "074-273-200"
+    }
+  }
+]

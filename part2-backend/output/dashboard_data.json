@@ -1,0 +1,363 @@
+{
+  "generated_at": "2025-11-26T06:30:00",
+  "disaster_status": "ACTIVE",
+  "alert_level": "HIGH",
+  "flood_summary": {
+    "zones_affected": 4,
+    "high_risk_zones": 2,
+    "roads_blocked": 9,
+    "max_water_depth_cm": 45
+  },
+  "registry_summary": {
+    "total_registered": 5,
+    "no_response": 2,
+    "flagged": 1,
+    "ok": 2
+  },
+  "priority_queue": [
+    {
+      "rank": 1,
+      "user_id": "user_001",
+      "name": "คุณยายสมศรี ทองดี",
+      "name_en": "Khun Yai Somsri Thongdi",
+      "age": 78,
+      "mobility_type": "wheelchair_manual",
+      "living_alone": true,
+      "health_conditions": [
+        "เบาหวาน",
+        "ความดันโลหิตสูง"
+      ],
+      "lat": 7.001,
+      "lon": 100.47,
+      "zone": "B3",
+      "checkin_status": "no_response",
+      "vulnerability_score": 85,
+      "water_depth_at_location_cm": 45,
+      "flood_risk": "high",
+      "emergency_contact": "081-234-5678",
+      "line_user_id": "Uabc123demo001"
+    },
+    {
+      "rank": 2,
+      "user_id": "user_002",
+      "name": "นายประยงค์ สุขใจ",
+      "name_en": "Nai Prayong Sukjai",
+      "age": 82,
+      "mobility_type": "bedridden",
+      "living_alone": false,
+      "health_conditions": [
+        "โรคหัวใจ",
+        "ไตวาย"
+      ],
+      "lat": 7.003,
+      "lon": 100.465,
+      "zone": "B2",
+      "checkin_status": "flagged",
+      "vulnerability_score": 75,
+      "water_depth_at_location_cm": 45,
+      "flood_risk": "high",
+      "emergency_contact": "082-345-6789",
+      "line_user_id": "Uabc123demo002"
+    },
+    {
+      "rank": 3,
+      "user_id": "user_005",
+      "name": "นายสมชาย หลีกภัย",
+      "name_en": "Nai Somchai Leekpai",
+      "age": 68,
+      "mobility_type": "wheelchair_electric",
+      "living_alone": true,
+      "health_conditions": [
+        "อัมพาต"
+      ],
+      "lat": 7.0,
+      "lon": 100.473,
+      "zone": "B3",
+      "checkin_status": "no_response",
+      "vulnerability_score": 67,
+      "water_depth_at_location_cm": 45,
+      "flood_risk": "high",
+      "emergency_contact": "084-567-8901",
+      "line_user_id": "Uabc123demo005"
+    },
+    {
+      "rank": 4,
+      "user_id": "user_003",
+      "name": "คุณยายบุญมี แก้วใส",
+      "name_en": "Khun Yai Boonmee Kaewsai",
+      "age": 71,
+      "mobility_type": "cane",
+      "living_alone": true,
+      "health_conditions": [
+        "ตาบอด"
+      ],
+      "lat": 7.006,
+      "lon": 100.478,
+      "zone": "C1",
+      "checkin_status": "ok",
+      "vulnerability_score": 65,
+      "water_depth_at_location_cm": 45,
+      "flood_risk": "high",
+      "emergency_contact": null,
+      "line_user_id": "Uabc123demo003"
+    },
+    {
+      "rank": 5,
+      "user_id": "user_004",
+      "name": "นางสาวมาลี ใจดี",
+      "name_en": "Nang Sao Mali Jaidee",
+      "age": 65,
+      "mobility_type": "walking",
+      "living_alone": false,
+      "health_conditions": [
+        "เบาหวาน"
+      ],
+      "lat": 7.012,
+      "lon": 100.472,
+      "zone": "A2",
+      "checkin_status": "ok",
+      "vulnerability_score": 28,
+      "water_depth_at_location_cm": 30,
+      "flood_risk": "high",
+      "emergency_contact": "083-456-7890",
+      "line_user_id": "Uabc123demo004"
+    }
+  ],
+  "shelters": [
+    {
+      "id": "shelter_001",
+      "name": "โรงเรียนหาดใหญ่วิทยาลัย",
+      "name_en": "Hat Yai Wittayalai School",
+      "type": "school",
+      "lat": 7.008,
+      "lon": 100.473,
+      "capacity": 500,
+      "current_occupancy": 0,
+      "wheelchair_accessible": true,
+      "has_medical": true,
+      "has_food": true,
+      "backup_power": true,
+      "status": "operational"
+    },
+    {
+      "id": "shelter_002",
+      "name": "วัดหาดใหญ่ใน",
+      "name_en": "Wat Hat Yai Nai",
+      "type": "temple",
+      "lat": 7.003,
+      "lon": 100.477,
+      "capacity": 300,
+      "current_occupancy": 0,
+      "wheelchair_accessible": true,
+      "has_medical": false,
+      "has_food": true,
+      "backup_power": false,
+      "status": "operational"
+    },
+    {
+      "id": "shelter_003",
+      "name": "ศูนย์ราชการจังหวัดสงขลา",
+      "name_en": "Songkhla Provincial Government Center",
+      "type": "government",
+      "lat": 7.015,
+      "lon": 100.468,
+      "capacity": 800,
+      "current_occupancy": 0,
+      "wheelchair_accessible": true,
+      "has_medical": true,
+      "has_food": true,
+      "backup_power": true,
+      "status": "operational"
+    },
+    {
+      "id": "shelter_004",
+      "name": "โรงเรียนมหาวชิราวุธ",
+      "name_en": "Maha Vajiravudh School",
+      "type": "school",
+      "lat": 7.012,
+      "lon": 100.48,
+      "capacity": 400,
+      "current_occupancy": 0,
+      "wheelchair_accessible": false,
+      "has_medical": false,
+      "has_food": true,
+      "backup_power": false,
+      "status": "operational"
+    },
+    {
+      "id": "shelter_005",
+      "name": "มหาวิทยาลัยสงขลานครินทร์",
+      "name_en": "Prince of Songkla University",
+      "type": "university",
+      "lat": 7.007,
+      "lon": 100.499,
+      "capacity": 1000,
+      "current_occupancy": 0,
+      "wheelchair_accessible": true,
+      "has_medical": true,
+      "has_food": true,
+      "backup_power": true,
+      "status": "operational"
+    }
+  ],
+  "water_sensors": [
+    {
+      "station_id": "TW_HY001",
+      "station_name": "U-Tapao River — Hat Yai Bridge",
+      "lat": 7.003,
+      "lon": 100.462,
+      "current_level_m": 3.85,
+      "warning_level_m": 3.5,
+      "critical_level_m": 4.2,
+      "status": "warning",
+      "trend": "rising",
+      "readings_24h": [
+        2.1,
+        2.3,
+        2.5,
+        2.8,
+        3.1,
+        3.4,
+        3.6,
+        3.75,
+        3.82,
+        3.85
+      ],
+      "updated_at": "2026-06-10T17:14:11.066667"
+    },
+    {
+      "station_id": "TW_HY002",
+      "station_name": "Klong U-Tapao — Phetkasem",
+      "lat": 7.005,
+      "lon": 100.47,
+      "current_level_m": 2.2,
+      "warning_level_m": 2.5,
+      "critical_level_m": 3.0,
+      "status": "normal",
+      "trend": "rising",
+      "readings_24h": [
+        1.2,
+        1.3,
+        1.5,
+        1.6,
+        1.8,
+        1.9,
+        2.0,
+        2.1,
+        2.15,
+        2.2
+      ],
+      "updated_at": "2026-06-10T17:14:11.066678"
+    },
+    {
+      "station_id": "TW_HY003",
+      "station_name": "Southern Canal — Songkhla Road",
+      "lat": 6.993,
+      "lon": 100.472,
+      "current_level_m": 4.1,
+      "warning_level_m": 3.8,
+      "critical_level_m": 4.5,
+      "status": "warning",
+      "trend": "stable",
+      "readings_24h": [
+        3.5,
+        3.6,
+        3.7,
+        3.8,
+        3.9,
+        4.0,
+        4.05,
+        4.08,
+        4.1,
+        4.1
+      ],
+      "updated_at": "2026-06-10T17:14:11.066681"
+    }
+  ],
+  "flood_zones": [
+    {
+      "zone_id": "gisdra_zone_001",
+      "zone_name": "U-Tapao River Corridor",
+      "risk_level": "high",
+      "current_water_depth_cm": 45,
+      "flood_probability": 0.92,
+      "obstruction_type": "river_overflow",
+      "roads_blocked": [
+        "road_0001",
+        "road_0002",
+        "road_0045",
+        "road_0046"
+      ],
+      "bounds": {
+        "north": 7.008,
+        "south": 6.997,
+        "east": 100.478,
+        "west": 100.458
+      },
+      "source": "GISDRA",
+      "updated_at": "2025-11-26T06:00:00",
+      "update_frequency": "AM/PM official"
+    },
+    {
+      "zone_id": "gisdra_zone_002",
+      "zone_name": "Hat Yai City Center",
+      "risk_level": "high",
+      "current_water_depth_cm": 30,
+      "flood_probability": 0.78,
+      "obstruction_type": "urban_flooding",
+      "roads_blocked": [
+        "road_0010",
+        "road_0011",
+        "road_0050"
+      ],
+      "bounds": {
+        "north": 7.012,
+        "south": 7.002,
+        "east": 100.483,
+        "west": 100.468
+      },
+      "source": "GISDRA",
+      "updated_at": "2025-11-26T06:00:00",
+      "update_frequency": "AM/PM official"
+    },
+    {
+      "zone_id": "gisdra_zone_003",
+      "zone_name": "Southern Lowlands",
+      "risk_level": "medium",
+      "current_water_depth_cm": 18,
+      "flood_probability": 0.55,
+      "obstruction_type": "surface_runoff",
+      "roads_blocked": [
+        "road_0020",
+        "road_0021"
+      ],
+      "bounds": {
+        "north": 6.998,
+        "south": 6.985,
+        "east": 100.49,
+        "west": 100.455
+      },
+      "source": "GISDRA",
+      "updated_at": "2025-11-26T06:00:00",
+      "update_frequency": "AM/PM official"
+    },
+    {
+      "zone_id": "gisdra_zone_004",
+      "zone_name": "Northern Elevated Area",
+      "risk_level": "low",
+      "current_water_depth_cm": 0,
+      "flood_probability": 0.08,
+      "obstruction_type": null,
+      "roads_blocked": [],
+      "bounds": {
+        "north": 7.025,
+        "south": 7.013,
+        "east": 100.492,
+        "west": 100.458
+      },
+      "source": "GISDRA",
+      "updated_at": "2025-11-26T06:00:00",
+      "update_frequency": "AM/PM official"
+    }
+  ]
+}

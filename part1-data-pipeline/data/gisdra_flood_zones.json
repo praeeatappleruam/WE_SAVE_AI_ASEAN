@@ -1,0 +1,86 @@
+[
+  {
+    "zone_id": "gisdra_zone_001",
+    "zone_name": "U-Tapao River Corridor",
+    "risk_level": "high",
+    "current_water_depth_cm": 45,
+    "flood_probability": 0.92,
+    "obstruction_type": "river_overflow",
+    "roads_blocked": [
+      "road_0001",
+      "road_0002",
+      "road_0045",
+      "road_0046"
+    ],
+    "bounds": {
+      "north": 7.008,
+      "south": 6.997,
+      "east": 100.478,
+      "west": 100.458
+    },
+    "source": "GISDRA",
+    "updated_at": "2025-11-26T06:00:00",
+    "update_frequency": "AM/PM official"
+  },
+  {
+    "zone_id": "gisdra_zone_002",
+    "zone_name": "Hat Yai City Center",
+    "risk_level": "high",
+    "current_water_depth_cm": 30,
+    "flood_probability": 0.78,
+    "obstruction_type": "urban_flooding",
+    "roads_blocked": [
+      "road_0010",
+      "road_0011",
+      "road_0050"
+    ],
+    "bounds": {
+      "north": 7.012,
+      "south": 7.002,
+      "east": 100.483,
+      "west": 100.468
+    },
+    "source": "GISDRA",
+    "updated_at": "2025-11-26T06:00:00",
+    "update_frequency": "AM/PM official"
+  },
+  {
+    "zone_id": "gisdra_zone_003",
+    "zone_name": "Southern Lowlands",
+    "risk_level": "medium",
+    "current_water_depth_cm": 18,
+    "flood_probability": 0.55,
+    "obstruction_type": "surface_runoff",
+    "roads_blocked": [
+      "road_0020",
+      "road_0021"
+    ],
+    "bounds": {
+      "north": 6.998,
+      "south": 6.985,
+      "east": 100.49,
+      "west": 100.455
+    },
+    "source": "GISDRA",
+    "updated_at": "2025-11-26T06:00:00",
+    "update_frequency": "AM/PM official"
+  },
+  {
+    "zone_id": "gisdra_zone_004",
+    "zone_name": "Northern Elevated Area",
+    "risk_level": "low",
+    "current_water_depth_cm": 0,
+    "flood_probability": 0.08,
+    "obstruction_type": null,
+    "roads_blocked": [],
+    "bounds": {
+      "north": 7.025,
+      "south": 7.013,
+      "east": 100.492,
+      "west": 100.458
+    },
+    "source": "GISDRA",
+    "updated_at": "2025-11-26T06:00:00",
+    "update_frequency": "AM/PM official"
+  }
+]

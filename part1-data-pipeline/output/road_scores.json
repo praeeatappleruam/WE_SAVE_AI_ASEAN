@@ -1,0 +1,6364 @@
+{
+  "user_001": {
+    "user": {
+      "user_id": "user_001",
+      "name": "คุณยายสมศรี ทองดี",
+      "name_en": "Khun Yai Somsri Thongdi",
+      "age": 78,
+      "mobility_type": "wheelchair_manual",
+      "confidence_level": 2,
+      "health_conditions": [
+        "เบาหวาน",
+        "ความดันโลหิตสูง"
+      ],
+      "living_alone": true,
+      "zone": "B3",
+      "lat": 7.001,
+      "lon": 100.47,
+      "emergency_contact": "081-234-5678",
+      "vulnerability_score": 96,
+      "line_user_id": "Uabc123demo001",
+      "registered_date": "2025-11-01",
+      "last_checkin": "2025-11-24",
+      "checkin_status": "no_response"
+    },
+    "effective_confidence": 2,
+    "segments_scored": 138,
+    "safe": 0,
+    "caution": 4,
+    "dangerous": 134,
+    "scores": [
+      {
+        "road_id": "road_0001",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0002",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0003",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0004",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0005",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0006",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 12.87,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0007",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0008",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0009",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0010",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0011",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0012",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0013",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0014",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0015",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0016",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0017",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0018",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0019",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0020",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0021",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0022",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0023",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0024",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0025",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0026",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0027",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0028",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0029",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0030",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0031",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0032",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0033",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0034",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0035",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0036",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0037",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0038",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 11.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0039",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0040",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0041",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0042",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0043",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 18.5,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0044",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 17.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0045",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0046",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0047",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0048",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0049",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0050",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0051",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0052",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0053",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0054",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0055",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 12.69,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0056",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0057",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 14.58,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0058",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0059",
+        "road_name": "Soi 21",
+        "safety_score": 12.31,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 214.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0060",
+        "road_name": "Soi 75",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 132.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0061",
+        "road_name": "Soi 41",
+        "safety_score": 7.25,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 301.7,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0062",
+        "road_name": "Soi 80",
+        "safety_score": 10.39,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 211.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0063",
+        "road_name": "Soi 21",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 199.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0064",
+        "road_name": "Soi 14",
+        "safety_score": 13.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 326.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0065",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 295.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0066",
+        "road_name": "Soi 1",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 411.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0067",
+        "road_name": "Soi 89",
+        "safety_score": 9.58,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 353.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0068",
+        "road_name": "Soi 6",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 159.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0069",
+        "road_name": "Soi 20",
+        "safety_score": 12.21,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 226.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0070",
+        "road_name": "Soi 53",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 402.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0071",
+        "road_name": "Soi 59",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 146.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0072",
+        "road_name": "Soi 99",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 183.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0073",
+        "road_name": "Soi 34",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 432.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0074",
+        "road_name": "Soi 74",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 226.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0075",
+        "road_name": "Soi 26",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 280.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0076",
+        "road_name": "Soi 65",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 221.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0077",
+        "road_name": "Soi 23",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 293.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0078",
+        "road_name": "Soi 60",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 211.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0079",
+        "road_name": "Soi 82",
+        "safety_score": 17.19,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 370.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0080",
+        "road_name": "Soi 32",
+        "safety_score": 10.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 189.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0081",
+        "road_name": "Soi 84",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 299.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0082",
+        "road_name": "Soi 60",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 406.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0083",
+        "road_name": "Soi 97",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 155.7,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0084",
+        "road_name": "Soi 82",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 404.8,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0085",
+        "road_name": "Soi 11",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 137.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0086",
+        "road_name": "Soi 8",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 344.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0087",
+        "road_name": "Soi 1",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 423.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0088",
+        "road_name": "Soi 29",
+        "safety_score": 16.26,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 429.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0089",
+        "road_name": "Soi 60",
+        "safety_score": 7.5,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 237.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0090",
+        "road_name": "Soi 7",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 329.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0091",
+        "road_name": "Soi 11",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 223.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0092",
+        "road_name": "Soi 97",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 425.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0093",
+        "road_name": "Soi 60",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 160.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0094",
+        "road_name": "Soi 40",
+        "safety_score": 18.51,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 309.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0095",
+        "road_name": "Soi 89",
+        "safety_score": 17.07,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 414.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0096",
+        "road_name": "Soi 6",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 389.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0097",
+        "road_name": "Soi 47",
+        "safety_score": 9.93,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 324.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0098",
+        "road_name": "Soi 62",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 351.1,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0099",
+        "road_name": "Soi 32",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 217.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0100",
+        "road_name": "Soi 77",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 219.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0101",
+        "road_name": "Soi 89",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 173.6,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0102",
+        "road_name": "Soi 61",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 209.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0103",
+        "road_name": "Soi 93",
+        "safety_score": 30.91,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 218.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0104",
+        "road_name": "Soi 76",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0105",
+        "road_name": "Soi 36",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 210.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0106",
+        "road_name": "Soi 62",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 153.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0107",
+        "road_name": "Soi 74",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 425.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0108",
+        "road_name": "Soi 78",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 424.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0109",
+        "road_name": "Soi 80",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 414.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0110",
+        "road_name": "Soi 21",
+        "safety_score": 39.13,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 179.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0111",
+        "road_name": "Soi 10",
+        "safety_score": 5.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 206.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0112",
+        "road_name": "Soi 29",
+        "safety_score": 12.29,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 315.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0113",
+        "road_name": "Soi 37",
+        "safety_score": 13.57,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 134.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0114",
+        "road_name": "Soi 6",
+        "safety_score": 9.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0115",
+        "road_name": "Soi 98",
+        "safety_score": 8.19,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0116",
+        "road_name": "Soi 75",
+        "safety_score": 15.54,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 167.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0117",
+        "road_name": "Soi 89",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 247.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0118",
+        "road_name": "Soi 99",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0119",
+        "road_name": "Soi 57",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 247.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0120",
+        "road_name": "Soi 31",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 204.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0121",
+        "road_name": "Soi 16",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0122",
+        "road_name": "Soi 59",
+        "safety_score": 12.71,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 280.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0123",
+        "road_name": "Soi 54",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 278.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0124",
+        "road_name": "Soi 58",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 207.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0125",
+        "road_name": "Soi 31",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 292.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0126",
+        "road_name": "Soi 85",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 124.0,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0127",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 274.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0128",
+        "road_name": "Soi 80",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 398.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0129",
+        "road_name": "Soi 98",
+        "safety_score": 19.39,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 390.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0130",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 339.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0131",
+        "road_name": "Soi 56",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 409.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0132",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 372.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0133",
+        "road_name": "Soi 60",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 265.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0134",
+        "road_name": "Soi 39",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 440.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0135",
+        "road_name": "Soi 85",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 238.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0136",
+        "road_name": "Soi 37",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 368.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0137",
+        "road_name": "Soi 13",
+        "safety_score": 7.5,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 192.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0138",
+        "road_name": "Soi 54",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 300.4,
+        "flood_risk": "high"
+      }
+    ]
+  },
+  "user_002": {
+    "user": {
+      "user_id": "user_002",
+      "name": "นายประยงค์ สุขใจ",
+      "name_en": "Nai Prayong Sukjai",
+      "age": 82,
+      "mobility_type": "bedridden",
+      "confidence_level": 1,
+      "health_conditions": [
+        "โรคหัวใจ",
+        "ไตวาย"
+      ],
+      "living_alone": false,
+      "zone": "B2",
+      "lat": 7.003,
+      "lon": 100.465,
+      "emergency_contact": "082-345-6789",
+      "vulnerability_score": 91,
+      "line_user_id": "Uabc123demo002",
+      "registered_date": "2025-10-15",
+      "last_checkin": "2025-11-25",
+      "checkin_status": "flagged"
+    },
+    "effective_confidence": 1,
+    "segments_scored": 138,
+    "safe": 0,
+    "caution": 4,
+    "dangerous": 134,
+    "scores": [
+      {
+        "road_id": "road_0001",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0002",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0003",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0004",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0005",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0006",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 12.87,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0007",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0008",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0009",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0010",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0011",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0012",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0013",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0014",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0015",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0016",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0017",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0018",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0019",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0020",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0021",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0022",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0023",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0024",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0025",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0026",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0027",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0028",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0029",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0030",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0031",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0032",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0033",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0034",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0035",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0036",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0037",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0038",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 11.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0039",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0040",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0041",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0042",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0043",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 18.5,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0044",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 17.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0045",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0046",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0047",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0048",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0049",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0050",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0051",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0052",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0053",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0054",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0055",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 12.69,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0056",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0057",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 14.58,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0058",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0059",
+        "road_name": "Soi 21",
+        "safety_score": 12.31,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 214.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0060",
+        "road_name": "Soi 75",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 132.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0061",
+        "road_name": "Soi 41",
+        "safety_score": 7.25,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 301.7,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0062",
+        "road_name": "Soi 80",
+        "safety_score": 10.39,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 211.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0063",
+        "road_name": "Soi 21",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 199.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0064",
+        "road_name": "Soi 14",
+        "safety_score": 13.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 326.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0065",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 295.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0066",
+        "road_name": "Soi 1",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 411.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0067",
+        "road_name": "Soi 89",
+        "safety_score": 9.58,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 353.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0068",
+        "road_name": "Soi 6",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 159.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0069",
+        "road_name": "Soi 20",
+        "safety_score": 12.21,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 226.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0070",
+        "road_name": "Soi 53",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 402.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0071",
+        "road_name": "Soi 59",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 146.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0072",
+        "road_name": "Soi 99",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 183.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0073",
+        "road_name": "Soi 34",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 432.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0074",
+        "road_name": "Soi 74",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 226.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0075",
+        "road_name": "Soi 26",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 280.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0076",
+        "road_name": "Soi 65",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 221.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0077",
+        "road_name": "Soi 23",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 293.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0078",
+        "road_name": "Soi 60",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 211.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0079",
+        "road_name": "Soi 82",
+        "safety_score": 17.19,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 370.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0080",
+        "road_name": "Soi 32",
+        "safety_score": 10.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 189.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0081",
+        "road_name": "Soi 84",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 299.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0082",
+        "road_name": "Soi 60",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 406.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0083",
+        "road_name": "Soi 97",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 155.7,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0084",
+        "road_name": "Soi 82",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 404.8,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0085",
+        "road_name": "Soi 11",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 137.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0086",
+        "road_name": "Soi 8",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 344.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0087",
+        "road_name": "Soi 1",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 423.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0088",
+        "road_name": "Soi 29",
+        "safety_score": 16.26,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 429.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0089",
+        "road_name": "Soi 60",
+        "safety_score": 7.5,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 237.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0090",
+        "road_name": "Soi 7",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 329.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0091",
+        "road_name": "Soi 11",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 223.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0092",
+        "road_name": "Soi 97",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 425.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0093",
+        "road_name": "Soi 60",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 160.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0094",
+        "road_name": "Soi 40",
+        "safety_score": 18.51,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 309.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0095",
+        "road_name": "Soi 89",
+        "safety_score": 17.07,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 414.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0096",
+        "road_name": "Soi 6",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 389.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0097",
+        "road_name": "Soi 47",
+        "safety_score": 9.93,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 324.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0098",
+        "road_name": "Soi 62",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 351.1,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0099",
+        "road_name": "Soi 32",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 217.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0100",
+        "road_name": "Soi 77",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 219.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0101",
+        "road_name": "Soi 89",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 173.6,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0102",
+        "road_name": "Soi 61",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 209.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0103",
+        "road_name": "Soi 93",
+        "safety_score": 30.91,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 218.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0104",
+        "road_name": "Soi 76",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0105",
+        "road_name": "Soi 36",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 210.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0106",
+        "road_name": "Soi 62",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 153.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0107",
+        "road_name": "Soi 74",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 425.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0108",
+        "road_name": "Soi 78",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 424.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0109",
+        "road_name": "Soi 80",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 414.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0110",
+        "road_name": "Soi 21",
+        "safety_score": 39.13,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 179.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0111",
+        "road_name": "Soi 10",
+        "safety_score": 5.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 206.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0112",
+        "road_name": "Soi 29",
+        "safety_score": 12.29,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 315.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0113",
+        "road_name": "Soi 37",
+        "safety_score": 13.57,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 134.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0114",
+        "road_name": "Soi 6",
+        "safety_score": 9.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0115",
+        "road_name": "Soi 98",
+        "safety_score": 8.19,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0116",
+        "road_name": "Soi 75",
+        "safety_score": 15.54,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 167.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0117",
+        "road_name": "Soi 89",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 247.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0118",
+        "road_name": "Soi 99",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0119",
+        "road_name": "Soi 57",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 247.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0120",
+        "road_name": "Soi 31",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 204.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0121",
+        "road_name": "Soi 16",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0122",
+        "road_name": "Soi 59",
+        "safety_score": 12.71,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 280.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0123",
+        "road_name": "Soi 54",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 278.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0124",
+        "road_name": "Soi 58",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 207.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0125",
+        "road_name": "Soi 31",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 292.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0126",
+        "road_name": "Soi 85",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 124.0,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0127",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 274.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0128",
+        "road_name": "Soi 80",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 398.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0129",
+        "road_name": "Soi 98",
+        "safety_score": 19.39,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 390.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0130",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 339.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0131",
+        "road_name": "Soi 56",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 409.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0132",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 372.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0133",
+        "road_name": "Soi 60",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 265.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0134",
+        "road_name": "Soi 39",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 440.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0135",
+        "road_name": "Soi 85",
+        "safety_score": 20.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 238.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0136",
+        "road_name": "Soi 37",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 368.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0137",
+        "road_name": "Soi 13",
+        "safety_score": 7.5,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 192.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0138",
+        "road_name": "Soi 54",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 300.4,
+        "flood_risk": "high"
+      }
+    ]
+  },
+  "user_003": {
+    "user": {
+      "user_id": "user_003",
+      "name": "คุณยายบุญมี แก้วใส",
+      "name_en": "Khun Yai Boonmee Kaewsai",
+      "age": 71,
+      "mobility_type": "cane",
+      "confidence_level": 5,
+      "health_conditions": [
+        "ตาบอด"
+      ],
+      "living_alone": true,
+      "zone": "C1",
+      "lat": 7.006,
+      "lon": 100.478,
+      "emergency_contact": null,
+      "vulnerability_score": 74,
+      "line_user_id": "Uabc123demo003",
+      "registered_date": "2025-11-10",
+      "last_checkin": "2025-11-25",
+      "checkin_status": "ok"
+    },
+    "effective_confidence": 5,
+    "segments_scored": 138,
+    "safe": 4,
+    "caution": 35,
+    "dangerous": 99,
+    "scores": [
+      {
+        "road_id": "road_0001",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0002",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0003",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0004",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0005",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0006",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 28.62,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0007",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0008",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0009",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0010",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0011",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0012",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0013",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0014",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0015",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0016",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0017",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0018",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0019",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0020",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0021",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0022",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0023",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0024",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0025",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0026",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0027",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0028",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0029",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0030",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0031",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0032",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0033",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0034",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0035",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0036",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0037",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0038",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 23.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0039",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0040",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0041",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0042",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0043",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 45.5,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0044",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 43.81,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0045",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0046",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0047",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0048",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0049",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0050",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0051",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0052",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0053",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0054",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0055",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 28.06,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0056",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0057",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 36.46,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0058",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0059",
+        "road_name": "Soi 21",
+        "safety_score": 26.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 214.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0060",
+        "road_name": "Soi 75",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 132.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0061",
+        "road_name": "Soi 41",
+        "safety_score": 11.75,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 301.7,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0062",
+        "road_name": "Soi 80",
+        "safety_score": 23.87,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 211.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0063",
+        "road_name": "Soi 21",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 199.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0064",
+        "road_name": "Soi 14",
+        "safety_score": 34.84,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 326.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0065",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 295.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0066",
+        "road_name": "Soi 1",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 411.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0067",
+        "road_name": "Soi 89",
+        "safety_score": 21.02,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 353.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0068",
+        "road_name": "Soi 6",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 159.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0069",
+        "road_name": "Soi 20",
+        "safety_score": 30.21,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 226.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0070",
+        "road_name": "Soi 53",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 402.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0071",
+        "road_name": "Soi 59",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 146.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0072",
+        "road_name": "Soi 99",
+        "safety_score": 55.71,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 183.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0073",
+        "road_name": "Soi 34",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 432.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0074",
+        "road_name": "Soi 74",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 226.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0075",
+        "road_name": "Soi 26",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 280.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0076",
+        "road_name": "Soi 65",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 221.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0077",
+        "road_name": "Soi 23",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 293.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0078",
+        "road_name": "Soi 60",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 211.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0079",
+        "road_name": "Soi 82",
+        "safety_score": 41.56,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 370.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0080",
+        "road_name": "Soi 32",
+        "safety_score": 22.5,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 189.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0081",
+        "road_name": "Soi 84",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 299.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0082",
+        "road_name": "Soi 60",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 406.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0083",
+        "road_name": "Soi 97",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 155.7,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0084",
+        "road_name": "Soi 82",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 404.8,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0085",
+        "road_name": "Soi 11",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 137.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0086",
+        "road_name": "Soi 8",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 344.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0087",
+        "road_name": "Soi 1",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 423.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0088",
+        "road_name": "Soi 29",
+        "safety_score": 40.65,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 429.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0089",
+        "road_name": "Soi 60",
+        "safety_score": 13.75,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 237.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0090",
+        "road_name": "Soi 7",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 329.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0091",
+        "road_name": "Soi 11",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 223.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0092",
+        "road_name": "Soi 97",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 425.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0093",
+        "road_name": "Soi 60",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 160.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0094",
+        "road_name": "Soi 40",
+        "safety_score": 47.03,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 309.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0095",
+        "road_name": "Soi 89",
+        "safety_score": 44.14,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 414.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0096",
+        "road_name": "Soi 6",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 389.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0097",
+        "road_name": "Soi 47",
+        "safety_score": 22.26,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 324.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0098",
+        "road_name": "Soi 62",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 351.1,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0099",
+        "road_name": "Soi 32",
+        "safety_score": 75.0,
+        "label": "SAFE",
+        "wheelchair_accessible": false,
+        "length_m": 217.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0100",
+        "road_name": "Soi 77",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 219.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0101",
+        "road_name": "Soi 89",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 173.6,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0102",
+        "road_name": "Soi 61",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 209.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0103",
+        "road_name": "Soi 93",
+        "safety_score": 63.09,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 218.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0104",
+        "road_name": "Soi 76",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0105",
+        "road_name": "Soi 36",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 210.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0106",
+        "road_name": "Soi 62",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 153.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0107",
+        "road_name": "Soi 74",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 425.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0108",
+        "road_name": "Soi 78",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 424.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0109",
+        "road_name": "Soi 80",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 414.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0110",
+        "road_name": "Soi 21",
+        "safety_score": 72.96,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 179.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0111",
+        "road_name": "Soi 10",
+        "safety_score": 7.81,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 206.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0112",
+        "road_name": "Soi 29",
+        "safety_score": 31.69,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 315.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0113",
+        "road_name": "Soi 37",
+        "safety_score": 33.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 134.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0114",
+        "road_name": "Soi 6",
+        "safety_score": 19.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0115",
+        "road_name": "Soi 98",
+        "safety_score": 14.56,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0116",
+        "road_name": "Soi 75",
+        "safety_score": 39.27,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 167.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0117",
+        "road_name": "Soi 89",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 247.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0118",
+        "road_name": "Soi 99",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0119",
+        "road_name": "Soi 57",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 247.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0120",
+        "road_name": "Soi 31",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 204.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0121",
+        "road_name": "Soi 16",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0122",
+        "road_name": "Soi 59",
+        "safety_score": 29.19,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 280.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0123",
+        "road_name": "Soi 54",
+        "safety_score": 65.38,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 278.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0124",
+        "road_name": "Soi 58",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 207.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0125",
+        "road_name": "Soi 31",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 292.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0126",
+        "road_name": "Soi 85",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 124.0,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0127",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 274.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0128",
+        "road_name": "Soi 80",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 398.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0129",
+        "road_name": "Soi 98",
+        "safety_score": 57.68,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 390.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0130",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 339.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0131",
+        "road_name": "Soi 56",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 409.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0132",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 372.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0133",
+        "road_name": "Soi 60",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 265.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0134",
+        "road_name": "Soi 39",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 440.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0135",
+        "road_name": "Soi 85",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 238.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0136",
+        "road_name": "Soi 37",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 368.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0137",
+        "road_name": "Soi 13",
+        "safety_score": 13.75,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 192.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0138",
+        "road_name": "Soi 54",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 300.4,
+        "flood_risk": "high"
+      }
+    ]
+  },
+  "user_004": {
+    "user": {
+      "user_id": "user_004",
+      "name": "นางสาวมาลี ใจดี",
+      "name_en": "Nang Sao Mali Jaidee",
+      "age": 65,
+      "mobility_type": "walking",
+      "confidence_level": 7,
+      "health_conditions": [
+        "เบาหวาน"
+      ],
+      "living_alone": false,
+      "zone": "A2",
+      "lat": 7.012,
+      "lon": 100.472,
+      "emergency_contact": "083-456-7890",
+      "vulnerability_score": 48,
+      "line_user_id": "Uabc123demo004",
+      "registered_date": "2025-09-20",
+      "last_checkin": "2025-11-25",
+      "checkin_status": "ok"
+    },
+    "effective_confidence": 7,
+    "segments_scored": 138,
+    "safe": 7,
+    "caution": 40,
+    "dangerous": 91,
+    "scores": [
+      {
+        "road_id": "road_0001",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0002",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0003",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0004",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0005",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0006",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 37.5,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0007",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0008",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0009",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0010",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0011",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0012",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0013",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0014",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0015",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0016",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0017",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0018",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0019",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0020",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0021",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0022",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0023",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0024",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0025",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0026",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0027",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 53.43,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0028",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0029",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0030",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0031",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0032",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0033",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0034",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0035",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0036",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0037",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0038",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 32.14,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0039",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0040",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0041",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 62.5,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0042",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0043",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0044",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 48.75,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0045",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0046",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0047",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0048",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0049",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0050",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0051",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0052",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0053",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0054",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0055",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 37.08,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0056",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0057",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 47.22,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0058",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 58.38,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0059",
+        "road_name": "Soi 21",
+        "safety_score": 36.13,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 214.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0060",
+        "road_name": "Soi 75",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 132.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0061",
+        "road_name": "Soi 41",
+        "safety_score": 17.39,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 301.7,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0062",
+        "road_name": "Soi 80",
+        "safety_score": 11.64,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 211.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0063",
+        "road_name": "Soi 21",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 199.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0064",
+        "road_name": "Soi 14",
+        "safety_score": 47.22,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 326.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0065",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 295.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0066",
+        "road_name": "Soi 1",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 411.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0067",
+        "road_name": "Soi 89",
+        "safety_score": 12.07,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 353.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0068",
+        "road_name": "Soi 6",
+        "safety_score": 52.87,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 159.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0069",
+        "road_name": "Soi 20",
+        "safety_score": 42.5,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 226.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0070",
+        "road_name": "Soi 53",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 402.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0071",
+        "road_name": "Soi 59",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 146.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0072",
+        "road_name": "Soi 99",
+        "safety_score": 57.39,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 183.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0073",
+        "road_name": "Soi 34",
+        "safety_score": 53.36,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 432.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0074",
+        "road_name": "Soi 74",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 226.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0075",
+        "road_name": "Soi 26",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 280.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0076",
+        "road_name": "Soi 65",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 221.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0077",
+        "road_name": "Soi 23",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 293.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0078",
+        "road_name": "Soi 60",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 211.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0079",
+        "road_name": "Soi 82",
+        "safety_score": 47.08,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 370.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0080",
+        "road_name": "Soi 32",
+        "safety_score": 10.83,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 189.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0081",
+        "road_name": "Soi 84",
+        "safety_score": 53.42,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 299.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0082",
+        "road_name": "Soi 60",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 406.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0083",
+        "road_name": "Soi 97",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 155.7,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0084",
+        "road_name": "Soi 82",
+        "safety_score": 53.26,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 404.8,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0085",
+        "road_name": "Soi 11",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 137.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0086",
+        "road_name": "Soi 8",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 344.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0087",
+        "road_name": "Soi 1",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 423.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0088",
+        "road_name": "Soi 29",
+        "safety_score": 47.22,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 429.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0089",
+        "road_name": "Soi 60",
+        "safety_score": 10.83,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 237.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0090",
+        "road_name": "Soi 7",
+        "safety_score": 70.0,
+        "label": "SAFE",
+        "wheelchair_accessible": false,
+        "length_m": 329.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0091",
+        "road_name": "Soi 11",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 223.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0092",
+        "road_name": "Soi 97",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 425.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0093",
+        "road_name": "Soi 60",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 160.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0094",
+        "road_name": "Soi 40",
+        "safety_score": 50.56,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 309.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0095",
+        "road_name": "Soi 89",
+        "safety_score": 50.56,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 414.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0096",
+        "road_name": "Soi 6",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 389.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0097",
+        "road_name": "Soi 47",
+        "safety_score": 12.91,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 324.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0098",
+        "road_name": "Soi 62",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 351.1,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0099",
+        "road_name": "Soi 32",
+        "safety_score": 71.43,
+        "label": "SAFE",
+        "wheelchair_accessible": false,
+        "length_m": 217.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0100",
+        "road_name": "Soi 77",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 219.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0101",
+        "road_name": "Soi 89",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 173.6,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0102",
+        "road_name": "Soi 61",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 209.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0103",
+        "road_name": "Soi 93",
+        "safety_score": 66.82,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 218.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0104",
+        "road_name": "Soi 76",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0105",
+        "road_name": "Soi 36",
+        "safety_score": 70.0,
+        "label": "SAFE",
+        "wheelchair_accessible": false,
+        "length_m": 210.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0106",
+        "road_name": "Soi 62",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 153.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0107",
+        "road_name": "Soi 74",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 425.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0108",
+        "road_name": "Soi 78",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 424.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0109",
+        "road_name": "Soi 80",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 414.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0110",
+        "road_name": "Soi 21",
+        "safety_score": 75.81,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 179.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0111",
+        "road_name": "Soi 10",
+        "safety_score": 10.59,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 206.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0112",
+        "road_name": "Soi 29",
+        "safety_score": 37.26,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 315.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0113",
+        "road_name": "Soi 37",
+        "safety_score": 47.22,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 134.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0114",
+        "road_name": "Soi 6",
+        "safety_score": 10.83,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0115",
+        "road_name": "Soi 98",
+        "safety_score": 21.65,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0116",
+        "road_name": "Soi 75",
+        "safety_score": 45.91,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 167.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0117",
+        "road_name": "Soi 89",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 247.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0118",
+        "road_name": "Soi 99",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0119",
+        "road_name": "Soi 57",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 247.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0120",
+        "road_name": "Soi 31",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 204.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0121",
+        "road_name": "Soi 16",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0122",
+        "road_name": "Soi 59",
+        "safety_score": 36.67,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 280.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0123",
+        "road_name": "Soi 54",
+        "safety_score": 64.14,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 278.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0124",
+        "road_name": "Soi 58",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 207.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0125",
+        "road_name": "Soi 31",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 292.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0126",
+        "road_name": "Soi 85",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 124.0,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0127",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 274.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0128",
+        "road_name": "Soi 80",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 398.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0129",
+        "road_name": "Soi 98",
+        "safety_score": 59.11,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 390.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0130",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 339.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0131",
+        "road_name": "Soi 56",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 409.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0132",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 372.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0133",
+        "road_name": "Soi 60",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 265.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0134",
+        "road_name": "Soi 39",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 440.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0135",
+        "road_name": "Soi 85",
+        "safety_score": 53.57,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 238.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0136",
+        "road_name": "Soi 37",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 368.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0137",
+        "road_name": "Soi 13",
+        "safety_score": 10.83,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 192.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0138",
+        "road_name": "Soi 54",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 300.4,
+        "flood_risk": "high"
+      }
+    ]
+  },
+  "user_005": {
+    "user": {
+      "user_id": "user_005",
+      "name": "นายสมชาย หลีกภัย",
+      "name_en": "Nai Somchai Leekpai",
+      "age": 68,
+      "mobility_type": "wheelchair_electric",
+      "confidence_level": 6,
+      "health_conditions": [
+        "อัมพาต"
+      ],
+      "living_alone": true,
+      "zone": "B3",
+      "lat": 7.0,
+      "lon": 100.473,
+      "emergency_contact": "084-567-8901",
+      "vulnerability_score": 82,
+      "line_user_id": "Uabc123demo005",
+      "registered_date": "2025-10-01",
+      "last_checkin": "2025-11-24",
+      "checkin_status": "no_response"
+    },
+    "effective_confidence": 5,
+    "segments_scored": 138,
+    "safe": 4,
+    "caution": 35,
+    "dangerous": 99,
+    "scores": [
+      {
+        "road_id": "road_0001",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0002",
+        "road_name": "Phetkasem Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0003",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0004",
+        "road_name": "Phetkasem Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 549.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0005",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0006",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 28.62,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0007",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0008",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0009",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0010",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0011",
+        "road_name": "Niphat Uthit 1 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 158.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0012",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0013",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0014",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0015",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0016",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0017",
+        "road_name": "Niphat Uthit 2 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0018",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0019",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0020",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0021",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0022",
+        "road_name": "Niphat Uthit 3 Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 222.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0023",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0024",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0025",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0026",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0027",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0028",
+        "road_name": "Rat Uthit 200 Pi Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 459.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0029",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0030",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0031",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0032",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0033",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0034",
+        "road_name": "Chaiyong Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0035",
+        "road_name": "Chaiyong Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 283.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0036",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0037",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0038",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 23.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0039",
+        "road_name": "Saneha Nukhun Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 413.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0040",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0041",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0042",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0043",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 45.5,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0044",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 43.81,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0045",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0046",
+        "road_name": "Kanchanawanit Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 327.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0047",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0048",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0049",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0050",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0051",
+        "road_name": "Phuttamonthon Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 662.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0052",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0053",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0054",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0055",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 28.06,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0056",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 709.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0057",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 36.46,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0058",
+        "road_name": "Hat Yai-Sadao Road",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 709.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0059",
+        "road_name": "Soi 21",
+        "safety_score": 26.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 214.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0060",
+        "road_name": "Soi 75",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 132.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0061",
+        "road_name": "Soi 41",
+        "safety_score": 11.75,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 301.7,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0062",
+        "road_name": "Soi 80",
+        "safety_score": 23.87,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 211.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0063",
+        "road_name": "Soi 21",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 199.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0064",
+        "road_name": "Soi 14",
+        "safety_score": 34.84,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 326.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0065",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 295.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0066",
+        "road_name": "Soi 1",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 411.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0067",
+        "road_name": "Soi 89",
+        "safety_score": 21.02,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 353.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0068",
+        "road_name": "Soi 6",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 159.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0069",
+        "road_name": "Soi 20",
+        "safety_score": 30.21,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 226.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0070",
+        "road_name": "Soi 53",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 402.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0071",
+        "road_name": "Soi 59",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 146.2,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0072",
+        "road_name": "Soi 99",
+        "safety_score": 55.71,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 183.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0073",
+        "road_name": "Soi 34",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 432.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0074",
+        "road_name": "Soi 74",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 226.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0075",
+        "road_name": "Soi 26",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 280.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0076",
+        "road_name": "Soi 65",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 221.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0077",
+        "road_name": "Soi 23",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 293.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0078",
+        "road_name": "Soi 60",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 211.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0079",
+        "road_name": "Soi 82",
+        "safety_score": 41.56,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 370.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0080",
+        "road_name": "Soi 32",
+        "safety_score": 22.5,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 189.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0081",
+        "road_name": "Soi 84",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 299.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0082",
+        "road_name": "Soi 60",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 406.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0083",
+        "road_name": "Soi 97",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 155.7,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0084",
+        "road_name": "Soi 82",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 404.8,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0085",
+        "road_name": "Soi 11",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 137.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0086",
+        "road_name": "Soi 8",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 344.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0087",
+        "road_name": "Soi 1",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 423.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0088",
+        "road_name": "Soi 29",
+        "safety_score": 40.65,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 429.2,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0089",
+        "road_name": "Soi 60",
+        "safety_score": 13.75,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 237.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0090",
+        "road_name": "Soi 7",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 329.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0091",
+        "road_name": "Soi 11",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 223.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0092",
+        "road_name": "Soi 97",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 425.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0093",
+        "road_name": "Soi 60",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 160.8,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0094",
+        "road_name": "Soi 40",
+        "safety_score": 47.03,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 309.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0095",
+        "road_name": "Soi 89",
+        "safety_score": 44.14,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 414.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0096",
+        "road_name": "Soi 6",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 389.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0097",
+        "road_name": "Soi 47",
+        "safety_score": 22.26,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 324.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0098",
+        "road_name": "Soi 62",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 351.1,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0099",
+        "road_name": "Soi 32",
+        "safety_score": 75.0,
+        "label": "SAFE",
+        "wheelchair_accessible": false,
+        "length_m": 217.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0100",
+        "road_name": "Soi 77",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 219.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0101",
+        "road_name": "Soi 89",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 173.6,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0102",
+        "road_name": "Soi 61",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 209.3,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0103",
+        "road_name": "Soi 93",
+        "safety_score": 63.09,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 218.5,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0104",
+        "road_name": "Soi 76",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0105",
+        "road_name": "Soi 36",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 210.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0106",
+        "road_name": "Soi 62",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 153.3,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0107",
+        "road_name": "Soi 74",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 425.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0108",
+        "road_name": "Soi 78",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 424.6,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0109",
+        "road_name": "Soi 80",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 414.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0110",
+        "road_name": "Soi 21",
+        "safety_score": 72.96,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 179.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0111",
+        "road_name": "Soi 10",
+        "safety_score": 7.81,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 206.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0112",
+        "road_name": "Soi 29",
+        "safety_score": 31.69,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 315.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0113",
+        "road_name": "Soi 37",
+        "safety_score": 33.94,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 134.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0114",
+        "road_name": "Soi 6",
+        "safety_score": 19.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0115",
+        "road_name": "Soi 98",
+        "safety_score": 14.56,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 185.0,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0116",
+        "road_name": "Soi 75",
+        "safety_score": 39.27,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 167.3,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0117",
+        "road_name": "Soi 89",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 247.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0118",
+        "road_name": "Soi 99",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 362.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0119",
+        "road_name": "Soi 57",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 247.2,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0120",
+        "road_name": "Soi 31",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 204.4,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0121",
+        "road_name": "Soi 16",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 245.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0122",
+        "road_name": "Soi 59",
+        "safety_score": 29.19,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 280.9,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0123",
+        "road_name": "Soi 54",
+        "safety_score": 65.38,
+        "label": "SAFE",
+        "wheelchair_accessible": true,
+        "length_m": 278.6,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0124",
+        "road_name": "Soi 58",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 207.9,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0125",
+        "road_name": "Soi 31",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 292.5,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0126",
+        "road_name": "Soi 85",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 124.0,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0127",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 274.9,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0128",
+        "road_name": "Soi 80",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 398.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0129",
+        "road_name": "Soi 98",
+        "safety_score": 57.68,
+        "label": "CAUTION",
+        "wheelchair_accessible": false,
+        "length_m": 390.1,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0130",
+        "road_name": "Soi 13",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 339.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0131",
+        "road_name": "Soi 56",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 409.5,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0132",
+        "road_name": "Soi 88",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 372.8,
+        "flood_risk": "medium"
+      },
+      {
+        "road_id": "road_0133",
+        "road_name": "Soi 60",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 265.0,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0134",
+        "road_name": "Soi 39",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 440.7,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0135",
+        "road_name": "Soi 85",
+        "safety_score": 50.0,
+        "label": "CAUTION",
+        "wheelchair_accessible": true,
+        "length_m": 238.4,
+        "flood_risk": "low"
+      },
+      {
+        "road_id": "road_0136",
+        "road_name": "Soi 37",
+        "safety_score": 5.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 368.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0137",
+        "road_name": "Soi 13",
+        "safety_score": 13.75,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": false,
+        "length_m": 192.1,
+        "flood_risk": "high"
+      },
+      {
+        "road_id": "road_0138",
+        "road_name": "Soi 54",
+        "safety_score": 0.0,
+        "label": "DANGEROUS",
+        "wheelchair_accessible": true,
+        "length_m": 300.4,
+        "flood_risk": "high"
+      }
+    ]
+  }
+}

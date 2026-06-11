@@ -1,0 +1,36 @@
+# Part 1 — Data Pipeline
+
+Generates Hat Yai terrain data, flood zones, vulnerable registry, and runs the Fuzzy Logic engine.
+
+## Run
+
+```bash
+pip install pandas numpy scikit-learn scikit-fuzzy geopandas shapely osmnx requests
+python 01_generate_data.py   # generates data/
+python 02_fuzzy_routing.py   # scores all road segments
+python 03_route_calculator.py # finds routes + vulnerability scores → output/
+```
+
+## Files
+
+| File | Description |
+|---|---|
+| `01_generate_data.py` | Generates Hat Yai synthetic dataset with real geography |
+| `01_download_osm.py` | Download real OSM data (run locally with internet access) |
+| `02_fuzzy_routing.py` | Fuzzy Logic engine — scores every road per user mobility profile |
+| `03_route_calculator.py` | Route finder + vulnerability scoring → output files |
+
+## Output files (fed to Part 2)
+
+| File | Contents |
+|---|---|
+| `output/dashboard_data.json` | All data for rescue dashboard |
+| `output/offline_packages.json` | Per-user offline route packages |
+| `output/priority_queue.json` | Rescue priority queue |
+| `output/road_scores.json` | Fuzzy Logic scores per user per road |
+
+## Replace with real data
+
+1. Download GISDRA flood zones from `gistda.or.th`
+2. Process Thailand contour lines in QGIS → export slope per road
+3. Replace files in `data/` and re-run scripts 02 + 03

@@ -1,0 +1,109 @@
+[
+  {
+    "user_id": "user_001",
+    "name": "คุณยายสมศรี ทองดี",
+    "name_en": "Khun Yai Somsri Thongdi",
+    "age": 78,
+    "mobility_type": "wheelchair_manual",
+    "confidence_level": 2,
+    "health_conditions": [
+      "เบาหวาน",
+      "ความดันโลหิตสูง"
+    ],
+    "living_alone": true,
+    "zone": "B3",
+    "lat": 7.001,
+    "lon": 100.47,
+    "emergency_contact": "081-234-5678",
+    "vulnerability_score": 96,
+    "line_user_id": "Uabc123demo001",
+    "registered_date": "2025-11-01",
+    "last_checkin": "2025-11-24",
+    "checkin_status": "no_response"
+  },
+  {
+    "user_id": "user_002",
+    "name": "นายประยงค์ สุขใจ",
+    "name_en": "Nai Prayong Sukjai",
+    "age": 82,
+    "mobility_type": "bedridden",
+    "confidence_level": 1,
+    "health_conditions": [
+      "โรคหัวใจ",
+      "ไตวาย"
+    ],
+    "living_alone": false,
+    "zone": "B2",
+    "lat": 7.003,
+    "lon": 100.465,
+    "emergency_contact": "082-345-6789",
+    "vulnerability_score": 91,
+    "line_user_id": "Uabc123demo002",
+    "registered_date": "2025-10-15",
+    "last_checkin": "2025-11-25",
+    "checkin_status": "flagged"
+  },
+  {
+    "user_id": "user_003",
+    "name": "คุณยายบุญมี แก้วใส",
+    "name_en": "Khun Yai Boonmee Kaewsai",
+    "age": 71,
+    "mobility_type": "cane",
+    "confidence_level": 5,
+    "health_conditions": [
+      "ตาบอด"
+    ],
+    "living_alone": true,
+    "zone": "C1",
+    "lat": 7.006,
+    "lon": 100.478,
+    "emergency_contact": null,
+    "vulnerability_score": 74,
+    "line_user_id": "Uabc123demo003",
+    "registered_date": "2025-11-10",
+    "last_checkin": "2025-11-25",
+    "checkin_status": "ok"
+  },
+  {
+    "user_id": "user_004",
+    "name": "นางสาวมาลี ใจดี",
+    "name_en": "Nang Sao Mali Jaidee",
+    "age": 65,
+    "mobility_type": "walking",
+    "confidence_level": 7,
+    "health_conditions": [
+      "เบาหวาน"
+    ],
+    "living_alone": false,
+    "zone": "A2",
+    "lat": 7.012,
+    "lon": 100.472,
+    "emergency_contact": "083-456-7890",
+    "vulnerability_score": 48,
+    "line_user_id": "Uabc123demo004",
+    "registered_date": "2025-09-20",
+    "last_checkin": "2025-11-25",
+    "checkin_status": "ok"
+  },
+  {
+    "user_id": "user_005",
+    "name": "นายสมชาย หลีกภัย",
+    "name_en": "Nai Somchai Leekpai",
+    "age": 68,
+    "mobility_type": "wheelchair_electric",
+    "confidence_level": 6,
+    "health_conditions": [
+      "อัมพาต"
+    ],
+    "living_alone": true,
+    "zone": "B3",
+    "lat": 7.0,
+    "lon": 100.473,
+    "emergency_contact": "084-567-8901",
+    "vulnerability_score": 82,
+    "line_user_id": "Uabc123demo005",
+    "registered_date": "2025-10-01",
+    "last_checkin": "2025-11-24",
+    "checkin_status": "no_response"
+  }
+]
