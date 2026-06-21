@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WE SAVE — Rescue Command Center</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -61,7 +61,9 @@
     z-index: 0;
     background: var(--bg-map-tint);
   }
-  .leaflet-container { background: var(--bg-map-tint); font-family: var(--font); }
+  .maplibregl-canvas { outline: none; }
+  .maplibregl-popup-content { border-radius: 14px; font-family: var(--font); padding: 12px 14px; box-shadow: var(--shadow-card); }
+  .maplibregl-ctrl-attrib.maplibregl-compact { font-size: 9px; }
 
   /* ── GLASS PRIMITIVE ───────────────────────────────── */
   .glass {
@@ -619,6 +621,7 @@
   <button class="toggle-pill active" data-layer="shelters" onclick="toggleLayer('shelters',this)">Shelters</button>
   <button class="toggle-pill active" data-layer="floods" onclick="toggleLayer('floods',this)">Flood zones</button>
   <button class="toggle-pill" onclick="recenterMap()">Recenter</button>
+  <button class="toggle-pill active" id="dim-toggle" onclick="toggleDimension(this)">3D</button>
   <div style="position:relative">
     <button class="legend-chip" onclick="toggleLegend(this)">i</button>
     <div class="legend-card glass" id="legend-card">
@@ -719,72 +722,102 @@ const ZONES = [
 
 // ── STATE ──────────────────────────────────────────────────
 let selectedUser = null;
-let markers = {users:{},shelters:{},floods:{}};
+let map;
+let userMarkers = {};     // user_id -> maplibregl.Marker
+let shelterMarkers = [];  // maplibregl.Marker[]
+let activeRoutes = {};    // user_id -> [[lng,lat], ...]
 let layers = {users:true,shelters:true,floods:true};
-let map, userLayerGroup, shelterLayerGroup, floodLayerGroup;
+
+// Esri satellite imagery + AWS terrain DEM — both keyless
+const SAT_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const DEM_TILES = 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
+const HOME_VIEW = { center:[100.479,7.003], zoom:14.0, pitch:64, bearing:-20 };
+const TERRAIN_EXAG = 3.5;   // vertical exaggeration — Hat Yai is gentle, so amplify the relief
 
 function statusColor(status){
   return status === 'ok' ? C.safe : status === 'flagged' ? C.warn : C.danger;
 }
+function densify(a, b, n){ const out=[]; for(let i=0;i<n;i++){const t=i/n; out.push([a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]);} return out; }
 
-// ── MAP INIT ────────────────────────────────────────────────
+// ── MAP INIT (MapLibre GL — 3D satellite terrain) ───────────
 function initMap() {
-  map = L.map('map', {
-    center: [7.005, 100.473],
-    zoom: 14,
-    zoomControl: true,
+  map = new maplibregl.Map({
+    container: 'map',
+    center: HOME_VIEW.center, zoom: HOME_VIEW.zoom,
+    pitch: HOME_VIEW.pitch, bearing: HOME_VIEW.bearing, maxPitch: 85,
+    style: {
+      version: 8,
+      sources: {
+        sat: { type:'raster', tiles:[SAT_TILES], tileSize:256, maxzoom:19, attribution:'© Esri World Imagery' },
+        dem: { type:'raster-dem', tiles:[DEM_TILES], encoding:'terrarium', tileSize:256, maxzoom:15, attribution:'AWS Terrain Tiles' },
+      },
+      layers: [
+        { id:'sat',  type:'raster',    source:'sat' },
+        { id:'hill', type:'hillshade', source:'dem', paint:{ 'hillshade-exaggeration':0.6 } },
+      ],
+    },
   });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {
-    attribution: '© OpenStreetMap © CARTO',
-    subdomains: 'abcd', maxZoom: 19,
-  }).addTo(map);
+  map.on('load', () => {
+    // 3D terrain — exaggerated so Hat Yai's gentle relief reads clearly
+    map.setTerrain({ source:'dem', exaggeration:TERRAIN_EXAG });
+    try {
+      map.setSky({ 'sky-color':'#9fc4ef','horizon-color':'#dbe7f7','fog-color':'#eef4fb',
+        'sky-horizon-blend':0.6,'horizon-fog-blend':0.5,'fog-ground-blend':0.4,'atmosphere-blend':0.7 });
+    } catch(e) {}
 
-  floodLayerGroup   = L.layerGroup().addTo(map);
-  shelterLayerGroup = L.layerGroup().addTo(map);
-  userLayerGroup    = L.layerGroup().addTo(map);
+    // Flood zones — fill + dashed outline (bounds are [[s,w],[n,e]])
+    const floodFC = { type:'FeatureCollection', features: FLOOD_ZONES.map(z => {
+      const [[s,w],[n,e]] = z.bounds;
+      return { type:'Feature', properties:{ color:z.color },
+        geometry:{ type:'Polygon', coordinates:[[[w,s],[e,s],[e,n],[w,n],[w,s]]] } };
+    })};
+    map.addSource('floods', { type:'geojson', data:floodFC });
+    map.addLayer({ id:'floods-fill', type:'fill', source:'floods', paint:{ 'fill-color':['get','color'], 'fill-opacity':0.25 } });
+    map.addLayer({ id:'floods-line', type:'line', source:'floods', paint:{ 'line-color':['get','color'], 'line-width':2.2, 'line-opacity':0.9, 'line-dasharray':[3,2] } });
 
-  // Draw flood zones — soft fill, dashed stroke, no heavy borders
-  FLOOD_ZONES.forEach(zone => {
-    const rect = L.rectangle(zone.bounds, {
-      color: zone.color,
-      weight: 1.5,
-      dashArray: '6 5',
-      fillColor: zone.color,
-      fillOpacity: 0.12,
-    }).addTo(floodLayerGroup);
-    rect.bindTooltip(`${zone.name} (${zone.risk.toUpperCase()})`, {className:'leaflet-tooltip-custom'});
+    // Route lines (drape on terrain) — white casing + dashed accent
+    map.addSource('routes', { type:'geojson', data:{ type:'FeatureCollection', features:[] } });
+    map.addLayer({ id:'routes-case', type:'line', source:'routes', layout:{ 'line-cap':'round','line-join':'round' },
+      paint:{ 'line-color':'#ffffff','line-width':9,'line-opacity':0.95 } });
+    map.addLayer({ id:'routes-line', type:'line', source:'routes', layout:{ 'line-cap':'round','line-join':'round' },
+      paint:{ 'line-color':'#2f6bff','line-width':5,'line-opacity':1,'line-dasharray':[2,1.4] } });
+
+    // Markers
+    SHELTERS.forEach(addShelterMarker);
+    USERS.forEach(drawUserMarker);
+
+    setTimeout(() => selectUser('user_001'), 300);
   });
+}
 
-  // Draw shelters — white rounded-square divIcon
-  SHELTERS.forEach(s => {
-    const icon = L.divIcon({
-      html: `<div class="shelter-marker">🏠</div>`,
-      iconSize: [28,28], iconAnchor: [14,14], className: '',
-    });
-    const m = L.marker([s.lat, s.lon], {icon}).addTo(shelterLayerGroup);
-    m.bindPopup(`<div class="user-popup"><h3>${s.name}</h3><p style="font-size:11px;color:#5d6b7c">${s.name_en}</p><br><span class="tag" style="background:${s.wheelchair_accessible?'#d6f5e7':'#fbdde3'};color:${s.wheelchair_accessible?'#1f9c6c':'#c43a5a'}">${s.wheelchair_accessible?'♿ Wheelchair OK':'No wheelchair access'}</span> <span class="tag" style="background:#e3ecfe;color:#355fc7">${s.has_medical?'🏥 Medical':'No medical'}</span><br><br><span style="font-size:11px">Capacity: ${s.capacity - s.current_occupancy} remaining</span></div>`);
-  });
-
-  // Draw users
-  USERS.forEach(u => drawUserMarker(u));
+function addShelterMarker(s){
+  const el = document.createElement('div');
+  el.innerHTML = `<div class="shelter-marker">🏠</div>`;
+  const popup = new maplibregl.Popup({ offset:16, closeButton:false }).setHTML(
+    `<div class="user-popup"><h3>${s.name}</h3><p style="font-size:11px;color:#5d6b7c">${s.name_en}</p><br>`+
+    `<span class="tag" style="background:${s.wheelchair_accessible?'#d6f5e7':'#fbdde3'};color:${s.wheelchair_accessible?'#1f9c6c':'#c43a5a'}">${s.wheelchair_accessible?'♿ Wheelchair OK':'No wheelchair access'}</span> `+
+    `<span class="tag" style="background:#e3ecfe;color:#355fc7">${s.has_medical?'🏥 Medical':'No medical'}</span><br><br>`+
+    `<span style="font-size:11px">Capacity: ${s.capacity - s.current_occupancy} remaining</span></div>`
+  );
+  const m = new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([s.lon, s.lat]).setPopup(popup).addTo(map);
+  shelterMarkers.push(m);
 }
 
 function drawUserMarker(u) {
   const color = statusColor(u.checkin_status);
   const alert = u.checkin_status !== 'ok';
-  const icon = L.divIcon({
-    html: `<div class="usr-marker ${alert?'alert':''}">
+  const el = document.createElement('div');
+  el.style.cursor = 'pointer';
+  el.innerHTML = `<div class="usr-marker ${alert?'alert':''}">
       <div class="usr-halo" style="background:${color}"></div>
       <div class="usr-dot" style="background:${color}"></div>
       <div class="usr-chip"><span class="cdot" style="background:${color}"></span>#${u.rank} · ${u.vulnerability_score}</div>
-    </div>`,
-    iconSize:[36,36], iconAnchor:[18,18], className:'',
-  });
-  const m = L.marker([u.lat, u.lon], {icon}).addTo(userLayerGroup);
-  m.on('click', () => selectUser(u.user_id));
-  m.bindTooltip(`${u.name} · Score: ${u.vulnerability_score}`, {direction:'top'});
-  markers.users[u.user_id] = m;
+    </div>`;
+  el.title = `${u.name} · Score: ${u.vulnerability_score}`;
+  el.addEventListener('click', () => selectUser(u.user_id));
+  const m = new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([u.lon, u.lat]).addTo(map);
+  userMarkers[u.user_id] = m;
 }
 
 // ── PRIORITY QUEUE ──────────────────────────────────────────
@@ -896,21 +929,19 @@ function selectUser(userId) {
   const card = document.getElementById(`card-${userId}`);
   if (card) { card.classList.add('selected'); card.scrollIntoView({behavior:'smooth',block:'nearest'}); }
 
-  map.flyTo([u.lat, u.lon], 16, {duration:1});
-
-  const m = markers.users[userId];
-  if (m) m.openPopup();
+  if (map && map.flyTo) map.flyTo({ center:[u.lon, u.lat], zoom:16, pitch:62, duration:1000 });
 }
 
 function showRoute(userId) {
   const u = USERS.find(u => u.user_id === userId);
   const steps = ROUTES[userId] || [];
 
-  // Toggle off if already open — remove panel AND its map lines
+  // Toggle off if already open — remove panel AND its map line
   const existing = document.getElementById(`route-${userId}`);
   if (existing) {
-    if (existing._routeLayer) map.removeLayer(existing._routeLayer);
     existing.remove();
+    delete activeRoutes[userId];
+    rebuildRoutes();
     return;
   }
 
@@ -940,16 +971,21 @@ function showRoute(userId) {
   card.parentNode.insertBefore(panel, card.nextSibling);
   panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 
-  // Draw route line on map — white casing under, accent-info dashed on top
+  // Draw route line on the 3D map (lng,lat) — densified so it drapes on terrain
   const shelter = SHELTERS[0];
-  const path = [[u.lat,u.lon],[u.lat+0.003,u.lon+0.002],[shelter.lat,shelter.lon]];
-  const routeLayer = L.layerGroup();
-  L.polyline(path, { color:'#ffffff', weight:7, opacity:0.9 }).addTo(routeLayer);
-  L.polyline(path, { color:C.info, weight:4, opacity:0.95, dashArray:'8 5' }).addTo(routeLayer);
-  routeLayer.addTo(map);
-  panel._routeLayer = routeLayer;
+  const p0 = [u.lon, u.lat], p1 = [u.lon+0.002, u.lat+0.003], p2 = [shelter.lon, shelter.lat];
+  activeRoutes[userId] = [...densify(p0,p1,12), ...densify(p1,p2,16), p2];
+  rebuildRoutes();
 
   selectUser(userId);
+}
+
+function rebuildRoutes(){
+  if (!map || !map.getSource('routes')) return;
+  const features = Object.values(activeRoutes).map(coords => ({
+    type:'Feature', properties:{}, geometry:{ type:'LineString', coordinates:coords }
+  }));
+  map.getSource('routes').setData({ type:'FeatureCollection', features });
 }
 
 function dispatch(userId) {
@@ -966,28 +1002,52 @@ function triggerFloodAlert() {
 function simulateSOS() {
   const u = USERS[0];
   showToast(`🆘 SOS received from ${u.name_en} · Zone B3 · score=${u.vulnerability_score} · Added to priority queue`);
-  const icon = L.divIcon({
-    html: `<div class="sos-marker">🆘</div>`,
-    iconSize:[34,34],iconAnchor:[17,17],className:'',
-  });
-  L.marker([u.lat+0.001,u.lon+0.001],{icon}).addTo(map).bindPopup('SOS SIGNAL RECEIVED');
-  map.flyTo([u.lat,u.lon],16);
+  const el = document.createElement('div');
+  el.innerHTML = `<div class="sos-marker">🆘</div>`;
+  const popup = new maplibregl.Popup({ offset:18, closeButton:false }).setHTML('<b>SOS SIGNAL RECEIVED</b>');
+  new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([u.lon+0.001, u.lat+0.001]).setPopup(popup).addTo(map);
+  map.flyTo({ center:[u.lon, u.lat], zoom:16, pitch:62, duration:1000 });
 }
 
 function flyToZone(lat, lon, name) {
-  map.flyTo([lat, lon], 15, {duration:1});
+  map.flyTo({ center:[lon, lat], zoom:15, duration:1000 });
   showToast(`🌊 Zoomed to: ${name}`);
 }
 
 function toggleLayer(type, btn) {
   layers[type] = !layers[type];
   btn.classList.toggle('active', layers[type]);
-  const lg = type==='users' ? userLayerGroup : type==='shelters' ? shelterLayerGroup : floodLayerGroup;
-  layers[type] ? map.addLayer(lg) : map.removeLayer(lg);
+  const show = layers[type];
+  if (type === 'users') {
+    Object.values(userMarkers).forEach(m => m.getElement().style.display = show ? '' : 'none');
+  } else if (type === 'shelters') {
+    shelterMarkers.forEach(m => m.getElement().style.display = show ? '' : 'none');
+  } else if (type === 'floods') {
+    ['floods-fill','floods-line'].forEach(id => {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none');
+    });
+  }
 }
 
 function recenterMap() {
-  map.flyTo([7.005, 100.473], 14, {duration:1});
+  const view = is3D ? HOME_VIEW : { center:HOME_VIEW.center, zoom:HOME_VIEW.zoom, pitch:0, bearing:0 };
+  map.flyTo({ ...view, duration:1000 });
+}
+
+// ── 3D / 2D toggle ──────────────────────────────────────────
+let is3D = true;
+function toggleDimension(btn) {
+  is3D = !is3D;
+  btn.textContent = is3D ? '3D' : '2D';
+  if (is3D) {
+    map.setTerrain({ source:'dem', exaggeration:TERRAIN_EXAG });
+    if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', 'visible');
+    map.easeTo({ pitch:60, bearing:-17, duration:700 });
+  } else {
+    map.setTerrain(null);                       // flat — drops elevation mesh
+    if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', 'none');
+    map.easeTo({ pitch:0, bearing:0, duration:700 });   // top-down 2D
+  }
 }
 
 function toggleLegend(btn) {
@@ -1055,9 +1115,7 @@ renderZones();
 
 updateClock();
 setInterval(updateClock, 1000);
-
-// Auto-select first user after load
-setTimeout(() => selectUser('user_001'), 500);
+// Note: first user is auto-selected inside map 'load' once the 3D terrain is ready.
 </script>
 </body>
 </html>
