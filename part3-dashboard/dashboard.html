@@ -874,6 +874,7 @@ function initMap() {
     USERS.forEach(drawUserMarker);
 
     initTimeline();
+    initHotspot();
     setTimeout(() => selectUser('user_001'), 300);
   });
 }
@@ -1186,6 +1187,55 @@ function updateClock() {
   const now = new Date();
   document.getElementById('clock').textContent =
     now.toLocaleTimeString('th-TH', {hour12:false});
+}
+
+// ── EMERGING HOT SPOT LAYER (Getis-Ord Gi*) ─────────────────
+const HOTSPOT_COLORS = {
+  new_hot:'#ff5e4d', intensifying_hot:'#d7191c', persistent_hot:'#b10026',
+  diminishing_hot:'#f29e2e', sporadic_hot:'#f8b195', oscillating_hot:'#c26bd1',
+  historical_hot:'#9e9e9e',
+  new_cold:'#74add1', intensifying_cold:'#2c7bb6', persistent_cold:'#08519c',
+  diminishing_cold:'#a6bddb', sporadic_cold:'#c6dbef', oscillating_cold:'#8073ac',
+  historical_cold:'#bdbdbd',
+};
+const HOTSPOT_LABELS_TH = {
+  new_hot:'จุดร้อนเกิดใหม่', intensifying_hot:'จุดร้อนทวีความรุนแรง',
+  persistent_hot:'จุดร้อนต่อเนื่อง', diminishing_hot:'จุดร้อนกำลังลด',
+  sporadic_hot:'จุดร้อนเป็นพักๆ', oscillating_hot:'จุดร้อนแกว่งตัว', historical_hot:'จุดร้อนในอดีต',
+  new_cold:'จุดเย็นเกิดใหม่', intensifying_cold:'จุดเย็นทวีตัว', persistent_cold:'จุดเย็นต่อเนื่อง',
+  diminishing_cold:'จุดเย็นกำลังลด', sporadic_cold:'จุดเย็นเป็นพักๆ',
+  oscillating_cold:'จุดเย็นแกว่งตัว', historical_cold:'จุดเย็นในอดีต',
+};
+function initHotspot(){
+  if (!HOTSPOT || !HOTSPOT.features || !HOTSPOT.features.length) return;
+  map.addSource('hotspot', { type:'geojson', data:HOTSPOT });
+  const matchExpr = ['match', ['get','category']];
+  Object.entries(HOTSPOT_COLORS).forEach(([k, v]) => matchExpr.push(k, v));
+  matchExpr.push('#888888');
+  map.addLayer({ id:'hotspot-fill', type:'fill', source:'hotspot',
+    layout:{ visibility:'none' },
+    paint:{ 'fill-color':matchExpr, 'fill-opacity':0.35,
+            'fill-outline-color':'rgba(255,255,255,0.25)' } }, 'floods-fill');
+  map.on('click', 'hotspot-fill', e => {
+    const p = e.features[0].properties;
+    new maplibregl.Popup({ offset:8 }).setLngLat(e.lngLat).setHTML(
+      `<div class="user-popup"><h3>${HOTSPOT_LABELS_TH[p.category] || p.category}</h3>` +
+      `<p style="font-size:12px">Gi* z-score: <b>${(+p.z_final).toFixed(2)}</b> · p ≈ ${(+p.p_final).toFixed(3)}</p>` +
+      `<p style="font-size:11px;color:#5d6b7c">Emerging Hot Spot Analysis · space-time cube 24 ชม.</p></div>`
+    ).addTo(map);
+  });
+  const present = [...new Set(HOTSPOT.features.map(f => f.properties.category))];
+  registerLayer({ key:'hotspot', label:'Hot spots', glyph:'square', color:'#d7191c', visible:false,
+    legend: present.map(cat => ({ sw:'square', color:HOTSPOT_COLORS[cat] || '#888',
+                                  label:HOTSPOT_LABELS_TH[cat] || cat })),
+    apply(show){ if (map.getLayer('hotspot-fill'))
+      map.setLayoutProperty('hotspot-fill', 'visibility', show ? 'visible' : 'none'); } });
+}
+function updateHotspotOpacity(t){
+  if (!map.getLayer('hotspot-fill')) return;
+  map.setPaintProperty('hotspot-fill', 'fill-opacity',
+    ['interpolate', ['linear'], ['abs', ['at', t, ['get','z_by_step']]],
+      0, 0.04, 1.96, 0.18, 3.5, 0.55]);
 }
 
 // ── TIME SLIDER (GeoLibre-inspired) ─────────────────────────
