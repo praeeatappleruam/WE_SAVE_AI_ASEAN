@@ -614,6 +614,7 @@
   <div class="top-right">
     <span class="chip"><span class="teal-dot"></span>🐋 Orca Bot Online</span>
     <span class="clock" id="clock">--:--:--</span>
+    <button class="ghost-btn" onclick="copyShareLink()">🔗 Share</button>
     <button class="ghost-btn" onclick="downloadReport()">⤓ Download</button>
   </div>
 </header>
@@ -880,7 +881,8 @@ function initMap() {
     initBuildings();
     initTimeline();
     initHotspot();
-    setTimeout(() => selectUser('user_001'), 300);
+    const restored = applyShareParams();
+    if (!restored) setTimeout(() => selectUser('user_001'), 300);
   });
 }
 
@@ -1384,6 +1386,56 @@ function togglePlay(){
     if (tStep >= TIMELINE.steps.length - 1){ togglePlay(); return; }
     stepTo(tStep + 1);
   }, 800);
+}
+
+// ── SHAREABLE STATE LINKS (GeoLibre ?tool= style) ───────────
+function buildShareURL(){
+  const c = map.getCenter();
+  const params = new URLSearchParams();
+  if (TIMELINE) params.set('t', tStep);
+  params.set('layers', LAYER_REGISTRY.filter(e => e.visible).map(e => e.key).join(','));
+  params.set('base', baseMode);
+  params.set('cam', [c.lng.toFixed(5), c.lat.toFixed(5), map.getZoom().toFixed(2),
+                     map.getPitch().toFixed(0), map.getBearing().toFixed(0)].join(','));
+  if (selectedUser) params.set('sel', selectedUser);
+  return location.href.split('?')[0] + '?' + params.toString();
+}
+function copyShareLink(){
+  const url = buildShareURL();
+  const done = () => showToast('🔗 คัดลอกลิงก์สถานะปัจจุบันแล้ว');
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(url).then(done, () => fallbackCopy(url, done));
+  else fallbackCopy(url, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  ta.remove();
+  done();
+}
+function applyShareParams(){
+  const q = new URLSearchParams(location.search);
+  if (!q.toString()) return false;
+  if (q.get('base') === 'dark' && baseMode !== 'dark')
+    toggleBasemap(document.getElementById('base-toggle'));
+  if (q.get('layers') !== null){
+    const want = new Set(q.get('layers').split(',').filter(Boolean));
+    LAYER_REGISTRY.forEach(e => { if (e.visible !== want.has(e.key)) toggleLayer(e.key); });
+    renderLayerPills();
+  }
+  if (TIMELINE && q.get('t') !== null){
+    const t = parseInt(q.get('t'), 10);
+    if (!isNaN(t)) stepTo(t);
+  }
+  const cam = (q.get('cam') || '').split(',').map(Number);
+  if (cam.length === 5 && cam.every(v => !isNaN(v)))
+    map.jumpTo({ center:[cam[0], cam[1]], zoom:cam[2], pitch:cam[3], bearing:cam[4] });
+  const sel = q.get('sel');
+  if (sel && USERS.some(u => u.user_id === sel)) setTimeout(() => selectUser(sel), 400);
+  return true;
 }
 
 // ── INIT ────────────────────────────────────────────────────
