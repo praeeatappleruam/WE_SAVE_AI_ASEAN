@@ -643,6 +643,7 @@
   <span id="layer-pills" style="display:contents"></span>
   <button class="toggle-pill" onclick="recenterMap()">Recenter</button>
   <button class="toggle-pill active" id="dim-toggle" onclick="toggleDimension(this)">3D</button>
+  <button class="toggle-pill" id="base-toggle" onclick="toggleBasemap(this)" title="สลับ basemap">🛰</button>
   <div style="position:relative">
     <button class="legend-chip" onclick="toggleLegend(this)">i</button>
     <div class="legend-card glass" id="legend-card">
@@ -817,6 +818,7 @@ function renderLegend(){
 // Esri satellite imagery + AWS terrain DEM — both keyless
 const SAT_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const DEM_TILES = 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
+const DARK_TILES = 'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
 const HOME_VIEW = { center:[100.479,7.003], zoom:14.0, pitch:64, bearing:-20 };
 const TERRAIN_EXAG = 3.5;   // vertical exaggeration — Hat Yai is gentle, so amplify the relief
 
@@ -835,10 +837,12 @@ function initMap() {
       version: 8,
       sources: {
         sat: { type:'raster', tiles:[SAT_TILES], tileSize:256, maxzoom:19, attribution:'© Esri World Imagery' },
+        dark: { type:'raster', tiles:[DARK_TILES], tileSize:256, maxzoom:19, attribution:'© CARTO © OpenStreetMap contributors' },
         dem: { type:'raster-dem', tiles:[DEM_TILES], encoding:'terrarium', tileSize:256, maxzoom:15, attribution:'AWS Terrain Tiles' },
       },
       layers: [
         { id:'sat',  type:'raster',    source:'sat' },
+        { id:'dark', type:'raster',    source:'dark', layout:{ visibility:'none' } },
         { id:'hill', type:'hillshade', source:'dem', paint:{ 'hillshade-exaggeration':0.6 } },
       ],
     },
@@ -1131,6 +1135,16 @@ function toggleDimension(btn) {
     if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', 'none');
     map.easeTo({ pitch:0, bearing:0, duration:700 });   // top-down 2D
   }
+}
+
+// ── BASEMAP TOGGLE (satellite <-> dark) ─────────────────────
+let baseMode = 'sat';
+function toggleBasemap(btn) {
+  baseMode = baseMode === 'sat' ? 'dark' : 'sat';
+  map.setLayoutProperty('sat', 'visibility', baseMode === 'sat' ? 'visible' : 'none');
+  map.setLayoutProperty('dark', 'visibility', baseMode === 'dark' ? 'visible' : 'none');
+  if (btn) btn.textContent = baseMode === 'sat' ? '🛰' : '🌙';
+  showToast(baseMode === 'dark' ? '🌙 Dark basemap' : '🛰 Satellite basemap');
 }
 
 function toggleLegend(btn) {
