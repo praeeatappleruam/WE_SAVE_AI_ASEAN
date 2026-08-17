@@ -873,6 +873,7 @@ function initMap() {
     SHELTERS.forEach(addShelterMarker);
     USERS.forEach(drawUserMarker);
 
+    initBuildings();
     initTimeline();
     initHotspot();
     setTimeout(() => selectUser('user_001'), 300);
@@ -1187,6 +1188,34 @@ function updateClock() {
   const now = new Date();
   document.getElementById('clock').textContent =
     now.toLocaleTimeString('th-TH', {hour12:false});
+}
+
+// ── 3D BUILDINGS (GeoLibre NYC-style, colored by flood state) ──
+const BLD_COLORS = { 0:'#8fa3b8', 1:'#f2b441', 2:'#e8546f' };
+function buildingColorExpr(t){
+  return ['match', ['at', t, ['get','s']], 1, BLD_COLORS[1], 2, BLD_COLORS[2], BLD_COLORS[0]];
+}
+function initBuildings(){
+  if (!BUILDINGS || !BUILDINGS.features || !BUILDINGS.features.length) return;
+  const lastIdx = BUILDINGS.features[0].properties.s.length - 1;
+  map.addSource('buildings', { type:'geojson', data:BUILDINGS });
+  map.addLayer({ id:'buildings-3d', type:'fill-extrusion', source:'buildings',
+    paint:{
+      'fill-extrusion-height':['get','h'],
+      'fill-extrusion-base':0,
+      'fill-extrusion-opacity':0.88,
+      'fill-extrusion-color':buildingColorExpr(lastIdx),
+    } });
+  registerLayer({ key:'buildings', label:'Buildings', glyph:'square', color:'#8fa3b8', visible:true,
+    legend:[{sw:'square',color:BLD_COLORS[0],label:'อาคารปลอดภัย'},
+            {sw:'square',color:BLD_COLORS[1],label:'เสี่ยง — ติดขอบน้ำ (≤80m)'},
+            {sw:'square',color:BLD_COLORS[2],label:'ถูกน้ำท่วมถึง'}],
+    apply(show){ if (map.getLayer('buildings-3d'))
+      map.setLayoutProperty('buildings-3d', 'visibility', show ? 'visible' : 'none'); } });
+}
+function updateBuildingColors(t){
+  if (!map.getLayer('buildings-3d')) return;
+  map.setPaintProperty('buildings-3d', 'fill-extrusion-color', buildingColorExpr(t));
 }
 
 // ── EMERGING HOT SPOT LAYER (Getis-Ord Gi*) ─────────────────
