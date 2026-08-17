@@ -18,9 +18,12 @@ USER_TYPES = ['elderly', 'wheelchair', 'bedridden', 'cane', 'walking']
 SOS_CLUSTERS = [
     # (center_lat, center_lon, count, step_lo, step_hi, spread_deg, mode)
     (7.0025, 100.4680, 24, 6, 17, 0.0035, 'late'),    # U-Tapao — เร่งตัว (intensifying)
-    (7.0070, 100.4755, 14, 14, 20, 0.0030, 'uniform'), # City Center — โผล่ช่วงท้าย (new)
+    (7.0070, 100.4755, 14, 14, 22, 0.0030, 'uniform'), # City Center — ยังแรงอยู่ช่วงท้าย
+    (6.9850, 100.4450, 10, 20, 23, 0.0030, 'late'),   # Southern Lowlands (SW edge, clear of zone flood polygon) — โผล่ปลายสุด (new)
 ]
 SOS_SCATTER = (12, 3, 22, 6.985, 100.45, 7.03, 100.50)  # (count, lo, hi, s, w, n, e)
+
+ZONE_BASE_EFF = {'gisdra_zone_001': 0.45}   # chronic river flooding — keeps sev>=2 all day
 
 
 def step_timestamps():
@@ -51,6 +54,10 @@ def zone_base_polygon(bounds, n_pts=24):
 
 def zone_multiplier(risk):
     return {'high': 1.0, 'medium': 0.8, 'low': 0.5}.get(risk, 0.5)
+
+
+def zone_eff(zone_id, risk, step):
+    return max(phase_factor(step) * zone_multiplier(risk), ZONE_BASE_EFF.get(zone_id, 0.0))
 
 
 def severity_at(risk, eff):

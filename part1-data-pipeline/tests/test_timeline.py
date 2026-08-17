@@ -45,9 +45,15 @@ def test_sos_events_deterministic_and_valid():
     a = tl.gen_sos_events()
     b = tl.gen_sos_events()
     assert a == b                  # seed 42 → เหมือนกันทุกครั้ง
-    assert len(a) == 50
+    assert len(a) == 60
     assert all(0 <= e["step"] <= tl.N_STEPS - 1 for e in a)
     assert all(6.9 < e["lat"] < 7.1 and 100.4 < e["lon"] < 100.6 for e in a)
+
+
+def test_zone_eff_baseline_floor():
+    assert tl.zone_eff('gisdra_zone_001', 'high', 0) == 0.45
+    assert tl.zone_eff('gisdra_zone_001', 'high', 15) == 1.0
+    assert tl.zone_eff('gisdra_zone_002', 'high', 0) == 0.0
 
 
 def test_building_states():

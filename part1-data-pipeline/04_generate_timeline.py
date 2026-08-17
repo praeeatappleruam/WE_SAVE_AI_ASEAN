@@ -36,10 +36,9 @@ def main():
     polys_by_step = [[] for _ in range(tl.N_STEPS)]   # [(shapely_poly, severity)] ต่อ step
     for z in zones_in:
         base = tl.zone_base_polygon(z['bounds'])
-        mult = tl.zone_multiplier(z['risk_level'])
         sev_list, geom_list = [], []
         for t in range(tl.N_STEPS):
-            eff = tl.phase_factor(t) * mult
+            eff = tl.zone_eff(z['zone_id'], z['risk_level'], t)
             sev = tl.severity_at(z['risk_level'], eff)
             geom = tl.zone_geometry_at(base, eff)
             sev_list.append(sev)
