@@ -45,7 +45,7 @@ def estimate_height(tags, osm_id):
     levels = tags.get('building:levels')
     if levels:
         try:
-            return int(levels) * 3.2
+            return float(levels) * 3.2
         except ValueError:
             pass
     btype = tags.get('building', 'yes')

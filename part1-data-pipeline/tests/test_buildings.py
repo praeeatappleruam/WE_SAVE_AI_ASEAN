@@ -32,3 +32,7 @@ def test_ring_area_of_known_square():
 
 def test_bad_levels_falls_back_to_type():
     assert bld.estimate_height({"building": "hotel", "building:levels": "abc"}, 1) == 20.0
+
+
+def test_height_fractional_levels():
+    assert bld.estimate_height({"building": "hotel", "building:levels": "2.5"}, 1) == 2.5 * 3.2
