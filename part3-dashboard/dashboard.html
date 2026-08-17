@@ -244,11 +244,10 @@
   /* ── F. MAP CHIP CLUSTER (toggles + legend) ────────── */
   .map-chips {
     position: fixed;
-    top: 168px; left: 50%;
-    transform: translateX(-50%);
+    top: 168px; right: 392px;
     z-index: 1080;
     display: flex; align-items: center; gap: 8px;
-    flex-wrap: wrap; justify-content: center;
+    flex-wrap: wrap; justify-content: flex-end;
     max-width: 640px; row-gap: 8px;
   }
   .toggle-pill {
@@ -531,7 +530,7 @@
       top: auto; right: 16px; left: 16px; bottom: 16px;
       width: auto; max-height: 42vh;
     }
-    .map-chips { top: 152px; }
+    .map-chips { top: 152px; right: 16px; }
   }
   @media (max-width: 899px) {
     .topbar { left: 16px; height: auto; padding: 8px 14px; flex-wrap: wrap; }
