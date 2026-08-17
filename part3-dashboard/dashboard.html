@@ -558,6 +558,14 @@
       transition: none !important;
     }
   }
+  /* ── SWATCHES + AUTO LEGEND ─────────────────────────── */
+  .sw { display:inline-block; vertical-align:middle; margin-right:6px; }
+  .sw-dot { width:10px; height:10px; border-radius:50%; box-shadow:0 0 0 1px rgba(0,0,0,0.12); }
+  .sw-line { width:14px; height:0; border-top:3px solid; border-radius:2px; }
+  .sw-square { width:10px; height:10px; border-radius:3px; box-shadow:0 0 0 1px rgba(0,0,0,0.12); }
+  .toggle-pill .sw { margin-right:5px; }
+  .legend-sec { margin-bottom:8px; }
+  .legend-sec-title { font-size:11px; font-weight:700; color:var(--ink); margin:6px 0 3px; }
 </style>
 </head>
 <body>
@@ -617,21 +625,14 @@
 
 <!-- F. MAP CHIP CLUSTER -->
 <div class="map-chips anim d3">
-  <button class="toggle-pill active" data-layer="users" onclick="toggleLayer('users',this)">Persons</button>
-  <button class="toggle-pill active" data-layer="shelters" onclick="toggleLayer('shelters',this)">Shelters</button>
-  <button class="toggle-pill active" data-layer="floods" onclick="toggleLayer('floods',this)">Flood zones</button>
+  <span id="layer-pills" style="display:contents"></span>
   <button class="toggle-pill" onclick="recenterMap()">Recenter</button>
   <button class="toggle-pill active" id="dim-toggle" onclick="toggleDimension(this)">3D</button>
   <div style="position:relative">
     <button class="legend-chip" onclick="toggleLegend(this)">i</button>
     <div class="legend-card glass" id="legend-card">
       <div class="legend-title">Map Legend</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--accent-danger)"></span>Stranded / SOS</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--accent-safe)"></span>Confirmed safe</div>
-      <div class="legend-item"><span class="legend-dot" style="background:var(--accent-warn)"></span>Flagged / no response</div>
-      <div class="legend-item"><span class="legend-dot" style="background:#fff;border:1px solid #ccc;border-radius:3px;width:12px;height:10px"></span>Shelter</div>
-      <div class="legend-item"><span style="width:14px;height:0;border-top:2px dashed var(--accent-danger)"></span>Flood zone HIGH</div>
-      <div class="legend-item"><span style="width:14px;height:0;border-top:2px dashed var(--accent-warn)"></span>Flood zone MED</div>
+      <div id="legend-body"></div>
     </div>
   </div>
 </div>
@@ -737,7 +738,57 @@ let map;
 let userMarkers = {};     // user_id -> maplibregl.Marker
 let shelterMarkers = [];  // maplibregl.Marker[]
 let activeRoutes = {};    // user_id -> [[lng,lat], ...]
-let layers = {users:true,shelters:true,floods:true};
+// ── LAYER REGISTRY — single source of truth: pills + legend + visibility ──
+const LAYER_REGISTRY = [
+  { key:'users', label:'Persons', glyph:'dot', color:'#e8546f', visible:true,
+    legend:[{sw:'dot',color:'#e8546f',label:'Stranded / SOS'},
+            {sw:'dot',color:'#34c98e',label:'Confirmed safe'},
+            {sw:'dot',color:'#f2b441',label:'Flagged / no response'}],
+    apply(show){ Object.values(userMarkers).forEach(m => m.getElement().style.display = show ? '' : 'none'); } },
+  { key:'shelters', label:'Shelters', glyph:'square', color:'#ffffff', visible:true,
+    legend:[{sw:'square',color:'#ffffff',label:'จุดพักพิง (Shelter)'}],
+    apply(show){ shelterMarkers.forEach(m => m.getElement().style.display = show ? '' : 'none'); } },
+  { key:'floods', label:'Flood zones', glyph:'line', color:'#e8546f', visible:true,
+    legend:[{sw:'line',color:'#e8546f',label:'น้ำท่วมรุนแรง'},
+            {sw:'line',color:'#f2b441',label:'น้ำท่วมปานกลาง'},
+            {sw:'line',color:'#34c98e',label:'เฝ้าระวัง'}],
+    apply(show){ ['floods-fill','floods-line'].forEach(id => {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none'); }); } },
+  { key:'routes', label:'Routes', glyph:'line', color:'#2f6bff', visible:true,
+    legend:[{sw:'line',color:'#2f6bff',label:'เส้นทางอพยพ'}],
+    apply(show){ ['routes-case','routes-line'].forEach(id => {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none'); }); } },
+];
+function regGet(key){ return LAYER_REGISTRY.find(l => l.key === key); }
+function registerLayer(entry){ LAYER_REGISTRY.push(entry); renderLayerPills(); renderLegend(); }
+function glyphHTML(g, color){
+  if (g === 'line')   return `<span class="sw sw-line" style="border-top-color:${color}"></span>`;
+  if (g === 'square') return `<span class="sw sw-square" style="background:${color}"></span>`;
+  return `<span class="sw sw-dot" style="background:${color}"></span>`;
+}
+function renderLayerPills(){
+  const wrap = document.getElementById('layer-pills');
+  wrap.innerHTML = '';
+  LAYER_REGISTRY.forEach(e => {
+    const b = document.createElement('button');
+    b.className = 'toggle-pill' + (e.visible ? ' active' : '');
+    b.innerHTML = glyphHTML(e.glyph, e.color) + e.label;
+    b.onclick = () => toggleLayer(e.key, b);
+    wrap.appendChild(b);
+  });
+}
+function renderLegend(){
+  const body = document.getElementById('legend-body');
+  body.innerHTML = '';
+  LAYER_REGISTRY.filter(e => e.visible && e.legend && e.legend.length).forEach(e => {
+    const sec = document.createElement('div');
+    sec.className = 'legend-sec';
+    sec.innerHTML = `<div class="legend-sec-title">${e.label}</div>` +
+      e.legend.map(r => `<div class="legend-item">${glyphHTML(r.sw, r.color)}${r.label}</div>`).join('');
+    body.appendChild(sec);
+  });
+  if (!body.children.length) body.innerHTML = '<div class="legend-item">ไม่มี layer ที่เปิดอยู่</div>';
+}
 
 // Esri satellite imagery + AWS terrain DEM — both keyless
 const SAT_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
@@ -1025,19 +1076,13 @@ function flyToZone(lat, lon, name) {
   showToast(`🌊 Zoomed to: ${name}`);
 }
 
-function toggleLayer(type, btn) {
-  layers[type] = !layers[type];
-  btn.classList.toggle('active', layers[type]);
-  const show = layers[type];
-  if (type === 'users') {
-    Object.values(userMarkers).forEach(m => m.getElement().style.display = show ? '' : 'none');
-  } else if (type === 'shelters') {
-    shelterMarkers.forEach(m => m.getElement().style.display = show ? '' : 'none');
-  } else if (type === 'floods') {
-    ['floods-fill','floods-line'].forEach(id => {
-      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none');
-    });
-  }
+function toggleLayer(key, btn) {
+  const e = regGet(key);
+  if (!e) return;
+  e.visible = !e.visible;
+  if (btn) btn.classList.toggle('active', e.visible);
+  e.apply(e.visible);
+  renderLegend();
 }
 
 function recenterMap() {
@@ -1120,6 +1165,8 @@ function updateClock() {
 
 // ── INIT ────────────────────────────────────────────────────
 initMap();
+renderLayerPills();
+renderLegend();
 renderPQ();
 renderSensors();
 renderZones();
