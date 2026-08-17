@@ -566,6 +566,20 @@
   .toggle-pill .sw { margin-right:5px; }
   .legend-sec { margin-bottom:8px; }
   .legend-sec-title { font-size:11px; font-weight:700; color:var(--ink); margin:6px 0 3px; }
+  /* ── TIME SLIDER ────────────────────────────────────── */
+  .time-bar { position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+    display:flex; align-items:center; gap:10px; padding:10px 16px; z-index:5; }
+  .tb-btn { border:none; background:transparent; font-size:14px; cursor:pointer;
+    color:var(--ink); padding:4px 6px; border-radius:8px; }
+  .tb-btn:hover { background:rgba(40,60,90,0.08); }
+  #tb-range { width:260px; accent-color:var(--accent-info); }
+  .tb-time { display:flex; align-items:center; gap:8px; min-width:150px; }
+  #tb-label { font-size:12px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .tb-live { font-size:10px; font-weight:800; letter-spacing:0.08em; color:#fff;
+    background:var(--accent-danger); border-radius:var(--pill-radius); padding:2px 8px; }
+  .sensor-marker { width:14px; height:14px; border-radius:50%; background:var(--accent-info);
+    border:2.5px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,0.35); }
+  .sos-mini { font-size:15px; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
 </style>
 </head>
 <body>
@@ -653,6 +667,15 @@
     </div>
     <div id="zone-rows"></div>
   </div>
+</div>
+
+<!-- G. TIME SLIDER -->
+<div class="time-bar glass anim d4" id="time-bar" style="display:none">
+  <button class="tb-btn" id="tb-play" onclick="togglePlay()">▶</button>
+  <button class="tb-btn" onclick="stepTo(tStep-1)">⏮</button>
+  <input type="range" id="tb-range" min="0" max="23" value="23" oninput="stepTo(+this.value)">
+  <button class="tb-btn" onclick="stepTo(tStep+1)">⏭</button>
+  <div class="tb-time"><span id="tb-label">—</span><span class="tb-live" id="tb-live">LIVE</span></div>
 </div>
 
 <!-- E. RIGHT QUEUE PANEL -->
@@ -849,6 +872,7 @@ function initMap() {
     SHELTERS.forEach(addShelterMarker);
     USERS.forEach(drawUserMarker);
 
+    initTimeline();
     setTimeout(() => selectUser('user_001'), 300);
   });
 }
@@ -1161,6 +1185,111 @@ function updateClock() {
   const now = new Date();
   document.getElementById('clock').textContent =
     now.toLocaleTimeString('th-TH', {hour12:false});
+}
+
+// ── TIME SLIDER (GeoLibre-inspired) ─────────────────────────
+let tStep = 0, playTimer = null;
+let sosMarkers = [];          // {el, step}
+let sensorMapMarkers = [];    // {el, s}
+const SEV_COLOR = { 1:'#34c98e', 2:'#f2b441', 3:'#e8546f' };
+
+function fmtStep(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString('th-TH', { day:'numeric', month:'short' }) + ' ' +
+         d.toLocaleTimeString('th-TH', { hour:'2-digit', minute:'2-digit' });
+}
+function floodFCAt(t){
+  return { type:'FeatureCollection', features: TIMELINE.flood_zones
+    .filter(z => z.geometry_by_step[t])
+    .map(z => ({ type:'Feature',
+      properties:{ color: SEV_COLOR[z.severity_by_step[t]] || '#34c98e' },
+      geometry: z.geometry_by_step[t] })) };
+}
+function initTimeline(){
+  if (!TIMELINE) return;
+  document.getElementById('time-bar').style.display = 'flex';
+  document.getElementById('tb-range').max = TIMELINE.steps.length - 1;
+  TIMELINE.sos_events.forEach(ev => {
+    const el = document.createElement('div');
+    el.innerHTML = '<div class="sos-marker sos-mini">🆘</div>';
+    new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([ev.lon, ev.lat]).addTo(map);
+    el.style.display = 'none';
+    sosMarkers.push({ el, step: ev.step });
+  });
+  TIMELINE.sensors.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'sensor-marker';
+    new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([s.lon, s.lat]).addTo(map);
+    sensorMapMarkers.push({ el, s });
+  });
+  registerLayer({ key:'sos', label:'SOS', glyph:'dot', color:'#e8546f', visible:true,
+    legend:[{sw:'dot',color:'#e8546f',label:'สัญญาณ SOS'}],
+    apply(show){ sosMarkers.forEach(o => o.el.style.display = (show && o.step <= tStep) ? '' : 'none'); } });
+  registerLayer({ key:'sensors', label:'Sensors', glyph:'dot', color:'#4f7df9', visible:true,
+    legend:[{sw:'dot',color:'#34c98e',label:'ระดับน้ำปกติ'},
+            {sw:'dot',color:'#f2b441',label:'ถึงระดับเตือนภัย'},
+            {sw:'dot',color:'#e8546f',label:'ถึงระดับวิกฤต'}],
+    apply(show){ sensorMapMarkers.forEach(o => o.el.style.display = show ? '' : 'none'); } });
+  stepTo(TIMELINE.steps.length - 1);
+}
+function stepTo(t){
+  if (!TIMELINE) return;
+  const last = TIMELINE.steps.length - 1;
+  tStep = Math.min(last, Math.max(0, t));
+  document.getElementById('tb-range').value = tStep;
+  document.getElementById('tb-label').textContent = fmtStep(TIMELINE.steps[tStep]);
+  document.getElementById('tb-live').style.display = tStep === last ? '' : 'none';
+  if (map.getSource('floods')) map.getSource('floods').setData(floodFCAt(tStep));
+  const sosOn = regGet('sos') && regGet('sos').visible;
+  sosMarkers.forEach(o => o.el.style.display = (sosOn && o.step <= tStep) ? '' : 'none');
+  sensorMapMarkers.forEach(o => {
+    const lvl = o.s.levels_by_step[tStep];
+    o.el.style.background = lvl >= o.s.critical_level_m ? '#e8546f'
+                          : lvl >= o.s.warning_level_m ? '#f2b441' : '#34c98e';
+    o.el.title = `${o.s.name} — ${lvl.toFixed(2)} m`;
+  });
+  renderSensorsAt(tStep);
+  if (typeof updateBuildingColors === 'function') updateBuildingColors(tStep);
+  if (typeof updateHotspotOpacity === 'function') updateHotspotOpacity(tStep);
+}
+function renderSensorsAt(t){
+  const wrap = document.getElementById('sensor-rows');
+  wrap.innerHTML = '';
+  TIMELINE.sensors.forEach((s, i) => {
+    const lvl = s.levels_by_step[t];
+    const status = lvl >= s.critical_level_m ? 'danger' : lvl >= s.warning_level_m ? 'warn' : 'safe';
+    const col = status === 'safe' ? C.safe : status === 'danger' ? C.danger : C.warn;
+    const chipCls = status === 'safe' ? 'sc-safe' : status === 'danger' ? 'sc-danger' : 'sc-warn';
+    const badge = status === 'safe' ? '✓ Normal' : status === 'danger' ? '✖ Critical' : '⚠ Warning';
+    const prev = s.levels_by_step[Math.max(0, t - 1)];
+    const arrow = lvl > prev ? '↑ Rising' : lvl < prev ? '↓ Falling' : '→ Stable';
+    const spark = s.levels_by_step.slice(Math.max(0, t - 9), t + 1);
+    const row = document.createElement('div');
+    row.className = 'sensor-row';
+    row.innerHTML = `
+      <div class="sensor-main">
+        <div class="sensor-name">${s.name}</div>
+        <div class="sensor-sub">${arrow} · Warn ${s.warning_level_m.toFixed(2)}m · Crit ${s.critical_level_m.toFixed(2)}m</div>
+      </div>
+      <div style="text-align:right">
+        <div class="sensor-level" style="color:${col}">${lvl.toFixed(2)}m</div>
+      </div>
+      <div class="spark" id="spark${i+1}"></div>
+      <span class="status-chip-sm ${chipCls}">${badge}</span>
+    `;
+    wrap.appendChild(row);
+    drawSparkline(`spark${i+1}`, spark, col);
+  });
+}
+function togglePlay(){
+  const btn = document.getElementById('tb-play');
+  if (playTimer){ clearInterval(playTimer); playTimer = null; btn.textContent = '▶'; return; }
+  if (tStep >= TIMELINE.steps.length - 1) stepTo(0);
+  btn.textContent = '⏸';
+  playTimer = setInterval(() => {
+    if (tStep >= TIMELINE.steps.length - 1){ togglePlay(); return; }
+    stepTo(tStep + 1);
+  }, 800);
 }
 
 // ── INIT ────────────────────────────────────────────────────
