@@ -35,7 +35,7 @@ def gi_star_cube(cube):
 
 def mann_kendall(series):
     """คืน (z_mk, p_two_sided) — ไม่ใช้ scipy: p จาก erfc"""
-    x = list(series)
+    x = [float(v) for v in series]
     n = len(x)
     s = 0
     for i in range(n - 1):

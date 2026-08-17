@@ -24,6 +24,12 @@ def test_mann_kendall_trend():
     assert z_flat == 0.0 and p_flat > 0.9
 
 
+def test_mann_kendall_accepts_numpy_array():
+    z_up, p_up = hs.mann_kendall(np.linspace(0.0, 3.0, 24))
+    assert z_up > 0 and p_up < 0.001
+    assert hs.classify(np.array([0.0] * 23 + [3.0])) == 'new_hot'
+
+
 HOT = 3.0
 NOTHOT = 0.0
 COLD = -3.0
