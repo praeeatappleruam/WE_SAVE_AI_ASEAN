@@ -531,6 +531,7 @@
       width: auto; max-height: 42vh;
     }
     .map-chips { top: 152px; right: 16px; }
+    .time-bar { bottom: auto; top: 210px; }
   }
   @media (max-width: 899px) {
     .topbar { left: 16px; height: auto; padding: 8px 14px; flex-wrap: wrap; }
@@ -569,7 +570,7 @@
   .legend-sec-title { font-size:11px; font-weight:700; color:var(--ink); margin:6px 0 3px; }
   /* ── TIME SLIDER ────────────────────────────────────── */
   .time-bar { position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
-    display:flex; align-items:center; gap:10px; padding:10px 16px; z-index:5; }
+    display:flex; align-items:center; gap:10px; padding:10px 16px; z-index:1070; }
   .tb-btn { border:none; background:transparent; font-size:14px; cursor:pointer;
     color:var(--ink); padding:4px 6px; border-radius:8px; }
   .tb-btn:hover { background:rgba(40,60,90,0.08); }
@@ -1275,6 +1276,7 @@ function initHotspot(){
                                   label:HOTSPOT_LABELS_TH[cat] || cat })),
     apply(show){ if (map.getLayer('hotspot-fill'))
       map.setLayoutProperty('hotspot-fill', 'visibility', show ? 'visible' : 'none'); } });
+  updateHotspotOpacity(typeof tStep !== 'undefined' ? tStep : 0);
 }
 function updateHotspotOpacity(t){
   if (!map.getLayer('hotspot-fill')) return;
@@ -1345,6 +1347,7 @@ function stepTo(t){
     o.el.title = `${o.s.name} — ${lvl.toFixed(2)} m`;
   });
   renderSensorsAt(tStep);
+  renderZonesAt(tStep);
   if (typeof updateBuildingColors === 'function') updateBuildingColors(tStep);
   if (typeof updateHotspotOpacity === 'function') updateHotspotOpacity(tStep);
 }
@@ -1375,6 +1378,29 @@ function renderSensorsAt(t){
     `;
     wrap.appendChild(row);
     drawSparkline(`spark${i+1}`, spark, col);
+  });
+}
+function renderZonesAt(t){
+  if (!TIMELINE) return;
+  const wrap = document.getElementById('zone-rows');
+  wrap.innerHTML = '';
+  const SEV_LABEL = { 0:'ปกติ', 1:'เฝ้าระวัง', 2:'ท่วมปานกลาง', 3:'ท่วมรุนแรง' };
+  TIMELINE.flood_zones.forEach((z, i) => {
+    const sev = z.severity_by_step[t];
+    const col = sev >= 3 ? C.danger : sev === 2 ? C.warn : sev === 1 ? C.safe : '#b9c4d1';
+    const staticZ = (typeof ZONES !== 'undefined' && ZONES[i]) ? ZONES[i] : null;
+    const row = document.createElement('div');
+    row.className = 'zone-row';
+    row.innerHTML = `
+      <span class="zone-dot" style="background:${col}"></span>
+      <div class="zone-main">
+        <div class="zone-name">${z.name}</div>
+        <div class="zone-meta">สถานะ ณ เวลานี้: ${SEV_LABEL[sev] || 'ปกติ'}</div>
+      </div>
+      <span class="zone-blocked ${sev <= 1 ? 'safe' : ''}">${staticZ ? staticZ.blocked : ''}</span>
+    `;
+    if (staticZ) row.onclick = () => flyToZone(staticZ.lat, staticZ.lon, z.name);
+    wrap.appendChild(row);
   });
 }
 function togglePlay(){
