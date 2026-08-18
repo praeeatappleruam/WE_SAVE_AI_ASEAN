@@ -5,6 +5,7 @@ Output: output/route_explanations.json
 """
 import json
 import os
+import re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -28,6 +29,12 @@ ROUTE_STREETS = {
 def load(rel):
     with open(os.path.join(BASE, rel), encoding='utf-8') as f:
         return json.load(f)
+
+
+def street_matches(street, road_name):
+    """exact or prefix-with-boundary: 'Soi 5' matches 'Soi 5'/'Soi 5 Road' but never 'Soi 53'"""
+    return re.match(re.escape(street.lower()) + r'($|[^0-9a-z])', road_name.lower().strip()) is not None or \
+           street.lower() == road_name.lower().strip()
 
 
 def water_cm_for(lat, lon, zones):
@@ -71,13 +78,14 @@ def build_explanations(scores, roads, zones):
         u = scores[uid]
         limits = LIMITS[u['user']['mobility_type']]
         segs_all = u['scores']
-        score_by_id = {s['road_id']: s for s in segs_all}
+        # NOTE: s['safety_score'] (raw, from 02_fuzzy_routing.py) is on a 0-100 scale;
+        # every fuzzy_score exposed below is normalized to 0-1 to match final_score/area_avg_score.
         area_avg = round(sum(s['safety_score'] for s in segs_all) / max(1, len(segs_all)) / 100.0, 2)
 
         segments, used_ids = [], set()
         for street in streets:
             cands = [s for s in segs_all
-                     if street.lower() in s['road_name'].lower() and s['road_id'] not in used_ids]
+                     if street_matches(street, s['road_name']) and s['road_id'] not in used_ids]
             matched = bool(cands)
             if not cands:                       # ไม่เจอชื่อ → ใช้ segment คะแนนกลางๆ เป็นตัวแทน
                 cands = sorted(segs_all, key=lambda s: -s['safety_score'])[:1]
@@ -85,11 +93,13 @@ def build_explanations(scores, roads, zones):
             used_ids.add(best['road_id'])
             road = roads_by_id.get(best['road_id'], {})
             seg = {
-                'name': street,
+                # never pair the demo street's label with another road's data — show the real
+                # road name whenever we fell back to a non-matching segment
+                'name': street if matched else best['road_name'],
                 'slope_pct': road.get('slope_pct', 0.0),
                 'width_m': road.get('sidewalk_width_m', 1.0),
                 'water_cm': water_cm_for(road.get('mid_lat', 0), road.get('mid_lon', 0), zones),
-                'fuzzy_score': best['safety_score'],
+                'fuzzy_score': round(best['safety_score'] / 100.0, 2),
                 'matched': matched,
             }
             seg['reason_en'], seg['reason_th'] = build_reason(seg, limits)
@@ -98,10 +108,19 @@ def build_explanations(scores, roads, zones):
         # rejected: segment คะแนนต่ำสุดที่ไม่อยู่ในเส้นทาง พร้อมเหตุผลที่ละเมิดลิมิตชัดที่สุด
         rejected_pool = [s for s in segs_all if s['road_id'] not in used_ids
                          and s['label'] == 'DANGEROUS']
+        # dedupe by road_name so the same street never appears twice — keep the lowest-score
+        # (most dangerous) segment per name
+        lowest_by_name = {}
+        for s in rejected_pool:
+            name = s['road_name']
+            if name not in lowest_by_name or s['safety_score'] < lowest_by_name[name]['safety_score']:
+                lowest_by_name[name] = s
+        rejected_pool = list(lowest_by_name.values())
         rejected = []
         for s in sorted(rejected_pool, key=lambda s: s['safety_score'])[:2]:
             road = roads_by_id.get(s['road_id'], {})
             water = water_cm_for(road.get('mid_lat', 0), road.get('mid_lon', 0), zones)
+            norm_score = round(s['safety_score'] / 100.0, 2)
             if water > limits['max_water_cm']:
                 ren = f"Avoided: water {water}cm exceeds {limits['max_water_cm']}cm limit"
                 rth = f"เลี่ยง: น้ำ {water}ซม. เกินลิมิต {limits['max_water_cm']}ซม."
@@ -109,15 +128,15 @@ def build_explanations(scores, roads, zones):
                 ren = f"Avoided: slope {road['slope_pct']}% exceeds {limits['max_slope_pct']}% limit"
                 rth = f"เลี่ยง: ชัน {road['slope_pct']}% เกินลิมิต {limits['max_slope_pct']}%"
             else:
-                ren = f"Avoided: fuzzy safety score {s['safety_score']} — flood risk {road.get('flood_risk', 'high')}"
-                rth = f"เลี่ยง: คะแนนความปลอดภัย {s['safety_score']} — เสี่ยงน้ำท่วม{'' if road.get('flood_risk') != 'high' else 'สูง'}"
-            rejected.append({'name': s['road_name'], 'fuzzy_score': s['safety_score'],
+                ren = f"Avoided: fuzzy safety score {norm_score} — flood risk {road.get('flood_risk', 'high')}"
+                rth = f"เลี่ยง: คะแนนความปลอดภัย {norm_score} — เสี่ยงน้ำท่วม{'' if road.get('flood_risk') != 'high' else 'สูง'}"
+            rejected.append({'name': s['road_name'], 'fuzzy_score': norm_score,
                              'reason_en': ren, 'reason_th': rth})
 
         out[uid] = {
             'mobility': u['user']['mobility_type'],
             'limits': limits,
-            'final_score': round(sum(s['fuzzy_score'] for s in segments) / len(segments) / 100.0, 2),
+            'final_score': round(sum(s['fuzzy_score'] for s in segments) / len(segments), 2),
             'area_avg_score': area_avg,
             'segments': segments,
             'rejected': rejected,

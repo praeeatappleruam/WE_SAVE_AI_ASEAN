@@ -36,3 +36,35 @@ def test_full_output_shape():
         assert 'area_avg_score' in u
         for s in u['segments']:
             assert s['reason_en'] and s['reason_th']
+
+
+def test_street_matching_is_anchored():
+    assert exp.street_matches('Soi 5', 'Soi 5')
+    assert exp.street_matches('Soi 5', 'Soi 5 Road')
+    assert not exp.street_matches('Soi 5', 'Soi 53')
+    assert exp.street_matches('Niphat Uthit 1', 'Niphat Uthit 1 Road')
+    assert not exp.street_matches('Niphat Uthit 1', 'Niphat Uthit 12')
+
+
+def test_scores_share_one_scale_and_rejected_distinct():
+    data = exp.main(write=False)
+    for u in data.values():
+        for s in u['segments']:
+            assert 0.0 <= s['fuzzy_score'] <= 1.0
+        for r in u['rejected']:
+            assert 0.0 <= r['fuzzy_score'] <= 1.0
+        names = [r['name'] for r in u['rejected']]
+        assert len(names) == len(set(names))
+
+
+def test_no_fabricated_pairing():
+    data = exp.main(write=False)
+    import json, os
+    roads = {r['name'].lower().strip() for r in json.load(open(os.path.join(exp.BASE, 'data', 'hatyai_roads.json'), encoding='utf-8'))}
+    for u in data.values():
+        for s in u['segments']:
+            if s['matched']:
+                # ชื่อที่โชว์ต้อง match ถนนจริงแบบ anchored เท่านั้น
+                assert any(exp.street_matches(s['name'], rn) for rn in roads), s['name']
+            else:
+                assert s['name'].lower().strip() in roads, s['name']
