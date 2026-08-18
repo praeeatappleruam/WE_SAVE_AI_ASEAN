@@ -1026,6 +1026,7 @@ function selectUser(userId) {
   selectedUser = userId;
   const u = USERS.find(u => u.user_id === userId);
   if (!u) return;
+  highlightUserBuilding(userId);
 
   document.querySelectorAll('.person-card').forEach(c => c.classList.remove('selected'));
   const card = document.getElementById(`card-${userId}`);
@@ -1075,7 +1076,10 @@ function showRoute(userId) {
 
   // Draw route line on the 3D map (lng,lat) — densified so it drapes on terrain
   const shelter = SHELTERS[0];
-  const p0 = [u.lon, u.lat], p1 = [u.lon+0.002, u.lat+0.003], p2 = [shelter.lon, shelter.lat];
+  buildUserBuildingIndex();
+  const bHit = userBuildingIndex && userBuildingIndex[u.user_id];
+  const start = bHit ? bHit.centroid.slice() : [u.lon, u.lat];
+  const p0 = start, p1 = [start[0]+0.002, start[1]+0.003], p2 = [shelter.lon, shelter.lat];
   activeRoutes[userId] = [...densify(p0,p1,12), ...densify(p1,p2,16), p2];
   rebuildRoutes();
 
@@ -1229,6 +1233,10 @@ function initBuildings(){
       'fill-extrusion-opacity':0.88,
       'fill-extrusion-color':buildingColorExpr(lastIdx),
     } });
+  map.addSource('sel-building', { type:'geojson', data:{ type:'FeatureCollection', features:[] } });
+  map.addLayer({ id:'sel-building-3d', type:'fill-extrusion', source:'sel-building',
+    paint:{ 'fill-extrusion-height':['+', ['get','h'], 3], 'fill-extrusion-base':0,
+            'fill-extrusion-color':'#4f7df9', 'fill-extrusion-opacity':0.95 } });
   registerLayer({ key:'buildings', label:'Buildings', glyph:'square', color:'#8fa3b8', visible:true,
     legend:[{sw:'square',color:BLD_COLORS[0],label:'อาคารปลอดภัย'},
             {sw:'square',color:BLD_COLORS[1],label:'เสี่ยง — ติดขอบน้ำ (≤80m)'},
@@ -1241,6 +1249,50 @@ function updateBuildingColors(t){
   map.setPaintProperty('buildings-3d', 'fill-extrusion-color', buildingColorExpr(t));
 }
 
+// ── QUEUE <-> BUILDING LINK ─────────────────────────────────
+let userBuildingIndex = null;
+let selBuildingTimer = null;
+function ringCentroid(f){
+  const r = f.geometry.coordinates[0];
+  let x = 0, y = 0;
+  r.forEach(p => { x += p[0]; y += p[1]; });
+  return [x / r.length, y / r.length];
+}
+function buildUserBuildingIndex(){
+  if (userBuildingIndex || !BUILDINGS || !BUILDINGS.features) return;
+  userBuildingIndex = {};
+  const MAXD = 150 / 111320;                 // 150 m เป็นองศา
+  USERS.forEach(u => {
+    let best = null, bestD = Infinity;
+    const cosLat = Math.cos(u.lat * Math.PI / 180);
+    BUILDINGS.features.forEach(f => {
+      const c = f._c || (f._c = ringCentroid(f));
+      const dx = (c[0] - u.lon) * cosLat, dy = c[1] - u.lat;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < bestD){ bestD = d; best = f; }
+    });
+    if (best && bestD <= MAXD) userBuildingIndex[u.user_id] = { feature: best, centroid: best._c };
+  });
+}
+function clearUserBuildingHighlight(){
+  if (selBuildingTimer){ clearInterval(selBuildingTimer); selBuildingTimer = null; }
+  if (map.getSource('sel-building'))
+    map.getSource('sel-building').setData({ type:'FeatureCollection', features:[] });
+}
+function highlightUserBuilding(userId){
+  clearUserBuildingHighlight();
+  buildUserBuildingIndex();
+  const hit = userBuildingIndex && userBuildingIndex[userId];
+  if (!hit || !map.getSource('sel-building')) return;
+  map.getSource('sel-building').setData({ type:'FeatureCollection', features:[
+    { type:'Feature', properties:{ h: hit.feature.properties.h }, geometry: hit.feature.geometry } ] });
+  let on = true;
+  selBuildingTimer = setInterval(() => {
+    on = !on;
+    if (map.getLayer('sel-building-3d'))
+      map.setPaintProperty('sel-building-3d', 'fill-extrusion-opacity', on ? 0.95 : 0.55);
+  }, 700);
+}
 // ── EMERGING HOT SPOT LAYER (Getis-Ord Gi*) ─────────────────
 const HOTSPOT_COLORS = {
   new_hot:'#ff5e4d', intensifying_hot:'#d7191c', persistent_hot:'#b10026',
