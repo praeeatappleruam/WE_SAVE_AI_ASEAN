@@ -1289,7 +1289,9 @@ function initBuildings(){
             {sw:'square',color:BLD_COLORS[1],label:'เสี่ยง — ติดขอบน้ำ (≤80m)'},
             {sw:'square',color:BLD_COLORS[2],label:'ถูกน้ำท่วมถึง'}],
     apply(show){ if (map.getLayer('buildings-3d'))
-      map.setLayoutProperty('buildings-3d', 'visibility', show ? 'visible' : 'none'); } });
+      map.setLayoutProperty('buildings-3d', 'visibility', show ? 'visible' : 'none');
+      if (map.getLayer('sel-building-3d'))
+        map.setLayoutProperty('sel-building-3d', 'visibility', show ? 'visible' : 'none'); } });
 }
 function updateBuildingColors(t){
   if (!map.getLayer('buildings-3d')) return;
@@ -1619,6 +1621,7 @@ function togglePlay(){
 
 // ── DEMO MODE (auto-tour) ───────────────────────────────────
 let demoRunning = false, demoAbort = null, demoSnapshot = null;
+// NOTE: demoAbort is re-armed per demoWait; scenes must only await demoWait() — a bare await on anything else would open an abort-swallowing window.
 function demoWait(ms){
   return new Promise((res, rej) => {
     const id = setTimeout(res, ms);
@@ -1633,6 +1636,7 @@ function demoCaption(text){
 const DEMO_SCRIPT = [
   { caption: 'Hat Yai, Thailand — 6 hours before flood peak',
     run: async () => {
+      if (baseMode !== 'sat') toggleBasemap(document.getElementById('base-toggle'));
       map.jumpTo({ center:[100.44, 6.95], zoom:10.5, pitch:0, bearing:0 });
       stepTo(4);
       map.flyTo({ center:[100.479, 7.003], zoom:14, pitch:64, bearing:-20, duration:6000 });
@@ -1653,9 +1657,9 @@ const DEMO_SCRIPT = [
       const hs = regGet('hotspot');
       if (hs && hs.visible) toggleLayer('hotspot');
       selectUser('user_001');
-      showRoute('user_001');
+      if (!document.getElementById('route-user_001')) showRoute('user_001');
       await demoWait(2500);
-      const b = document.querySelector('.why-btn');
+      const b = document.querySelector('#route-user_001 .why-btn');
       if (b) b.click();
       await demoWait(12000);
     } },
@@ -1705,6 +1709,8 @@ function demoRestore(s){
     activeRoutes = {};
     rebuildRoutes();
     selectedUser = null;
+  } else if (s.sel !== selectedUser) {
+    selectUser(s.sel);
   }
   demoCaption('');
 }

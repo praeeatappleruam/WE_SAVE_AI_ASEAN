@@ -54,8 +54,11 @@ def main():
         print("  !! WARNING: MAE above sanity bounds (h1<0.15, h6<0.6) — check data gen")
     print(f"  [2/3] models saved -> {MODELS}")
 
-    with open(os.path.join(OUT, 'timeline_data.json'), encoding='utf-8') as f:
-        tld = json.load(f)
+    try:
+        with open(os.path.join(OUT, 'timeline_data.json'), encoding='utf-8') as f:
+            tld = json.load(f)
+    except FileNotFoundError:
+        raise SystemExit("output/timeline_data.json missing — run: python 04_generate_timeline.py")
     n_steps = len(tld['steps'])
     # ฝนของ timeline: นำหน้าเส้นน้ำ 4 ชม. (phase_factor นิยามต่อเนื่องเกิน step 23 ได้)
     rains = [round(7.0 * tl.phase_factor(t + 4), 2) for t in range(n_steps + 6)]

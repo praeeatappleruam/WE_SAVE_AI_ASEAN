@@ -145,7 +145,10 @@ def build_explanations(scores, roads, zones):
 
 
 def main(write=True):
-    scores = load('output/road_scores.json')
+    try:
+        scores = load('output/road_scores.json')
+    except FileNotFoundError:
+        raise SystemExit("output/road_scores.json missing — run: python 02_fuzzy_routing.py")
     if not scores:
         raise SystemExit("output/road_scores.json missing — run: python 02_fuzzy_routing.py")
     roads = load('data/hatyai_roads.json')
