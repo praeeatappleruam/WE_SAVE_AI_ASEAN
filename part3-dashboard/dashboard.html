@@ -590,6 +590,17 @@
   .fc-badge { font-size:10px; color:var(--ink-muted); margin-left:auto; }
   #fc-sensor { font-size:11px; border:1px solid var(--hairline); border-radius:8px;
     padding:2px 6px; background:var(--glass-bg-strong); color:var(--ink); }
+  /* ── WHY THIS ROUTE (fuzzy explainability) ──────────── */
+  .why-btn { margin-top:8px; width:100%; border:1px solid var(--hairline); background:var(--accent-info-tint);
+    color:#355fc7; border-radius:10px; padding:6px; font-size:11px; font-weight:700; cursor:pointer; }
+  .why-body { margin-top:8px; }
+  .why-head { font-size:10px; color:var(--ink-muted); margin-bottom:6px; }
+  .why-seg { padding:6px 8px; border:1px solid var(--hairline); border-radius:10px; margin-bottom:6px; }
+  .why-seg-name { font-size:11px; font-weight:700; color:var(--ink); display:flex; justify-content:space-between; }
+  .why-reason { font-size:10px; color:var(--ink-muted); margin-top:2px; }
+  .why-bar { height:4px; border-radius:2px; background:rgba(40,60,90,0.12); margin-top:4px; }
+  .why-bar > div { height:100%; border-radius:2px; }
+  .why-rej { background:var(--accent-danger-tint); border-color:rgba(232,84,111,0.3); }
 </style>
 </head>
 <body>
@@ -1088,6 +1099,7 @@ function showRoute(userId) {
         </div>`;
       }).join('')}
     </div>
+    ${whyRouteHTML(userId)}
   `;
 
   const card = document.getElementById(`card-${userId}`);
@@ -1269,6 +1281,37 @@ function updateBuildingColors(t){
   map.setPaintProperty('buildings-3d', 'fill-extrusion-color', buildingColorExpr(t));
 }
 
+// ── WHY THIS ROUTE (fuzzy explainability) ───────────────────
+function whyRouteHTML(userId){
+  const ex = (typeof EXPLAIN !== 'undefined' && EXPLAIN) ? EXPLAIN[userId] : null;
+  if (!ex) return '';
+  return `<button class="why-btn" onclick="toggleWhy('${userId}', this)">🧠 Why this route?</button>
+    <div class="why-body" id="why-${userId}" style="display:none"></div>`;
+}
+function toggleWhy(userId, btn){
+  const body = document.getElementById(`why-${userId}`);
+  if (!body) return;
+  const show = body.style.display === 'none';
+  body.style.display = show ? 'block' : 'none';
+  if (!show || body.dataset.filled) return;
+  body.dataset.filled = '1';
+  const ex = EXPLAIN[userId];
+  const scoreColor = v => v >= 0.6 ? '#34c98e' : v >= 0.3 ? '#f2b441' : '#e8546f';
+  body.innerHTML =
+    `<div class="why-head">Fuzzy Logic · ${MOBILITY_LABELS[ex.mobility] || ex.mobility} · ` +
+    `route score <b>${ex.final_score}</b> vs area avg ${ex.area_avg_score} — best available for this profile</div>` +
+    ex.segments.map(s => `
+      <div class="why-seg">
+        <div class="why-seg-name"><span>${s.name}</span><span style="color:${scoreColor(s.fuzzy_score)}">${s.fuzzy_score}</span></div>
+        <div class="why-bar"><div style="width:${Math.max(4, s.fuzzy_score * 100)}%;background:${scoreColor(s.fuzzy_score)}"></div></div>
+        <div class="why-reason">${s.reason_en}</div>
+      </div>`).join('') +
+    ex.rejected.map(r => `
+      <div class="why-seg why-rej">
+        <div class="why-seg-name"><span>✕ ${r.name}</span><span style="color:#e8546f">${r.fuzzy_score}</span></div>
+        <div class="why-reason">${r.reason_en}</div>
+      </div>`).join('');
+}
 // ── FLOOD FORECAST CARD (real XGBoost predictions) ──────────
 function initForecast(){
   if (!FORECAST || !FORECAST.sensors || !TIMELINE) return;
