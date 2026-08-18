@@ -60,6 +60,8 @@ WE_SAVE_AI_ASEAN/
 │   ├── 03_route_calculator.py ← Route finder + vulnerability scoring
 │   ├── 04_generate_timeline.py ← 24h simulated flood timeline for the time slider
 │   ├── 05_hotspot_analysis.py ← Emerging Hot Spot Analysis (Getis-Ord Gi*)
+│   ├── 07_train_flood_model.py ← Train XGBoost flood forecaster (6 horizons)
+│   ├── 08_route_explanations.py ← Fuzzy route explanations for user demo profiles
 │   ├── 06_embed_dashboard.py ← Embeds generated data into dashboard.html (@GEN markers, idempotent)
 │   ├── data/                ← Input data (terrain, registry, flood zones)
 │   └── output/              ← Processed outputs (routes, priority queue)
@@ -72,7 +74,7 @@ WE_SAVE_AI_ASEAN/
 │   └── requirements.txt
 │
 ├── part3-dashboard/         ← Rescue Command Center (standalone HTML)
-│   └── dashboard.html       ← Open directly in browser — 3D buildings, time slider, hot spot analysis, shareable links
+│   └── dashboard.html       ← Open directly in browser — 3D buildings, time slider, hot spot analysis, XGBoost flood forecast, fuzzy route explainability, demo mode, shareable links
 │
 └── part4-linebot/           ← Orca LINE Bot (น้องออร์ก้า)
     ├── index.js             ← Express server + webhook
