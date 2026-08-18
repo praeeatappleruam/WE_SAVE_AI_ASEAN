@@ -606,6 +606,14 @@
     z-index:1090; background:rgba(22,24,28,0.88); color:#fff; font-size:17px; font-weight:600;
     padding:12px 22px; border-radius:14px; max-width:720px; text-align:center;
     box-shadow:0 8px 32px rgba(0,0,0,0.35); transition:opacity 0.4s; }
+  body.demo-active .hero-row, body.demo-active .map-chips,
+  body.demo-active .bl-cards, body.demo-active .rail {
+    /* !important needed: these elements carry .anim (animation: rise … both),
+       whose held final-keyframe opacity:1 outranks a plain author rule in the
+       cascade regardless of specificity/order — verified via getComputedStyle. */
+    opacity: 0.12 !important; pointer-events: none; transition: opacity 0.5s;
+  }
+  .hero-row, .map-chips, .bl-cards, .rail { transition: opacity 0.5s; }
 </style>
 </head>
 <body>
@@ -1705,6 +1713,7 @@ async function runDemo(){
   if (demoRunning){ if (demoAbort) demoAbort(); return; }
   demoRunning = true;
   demoSnapshot = demoTakeSnapshot();
+  document.body.classList.add('demo-active');
   btn.textContent = '⏹ Stop';
   const onKey = e => { if (e.key === 'Escape' && demoAbort) demoAbort(); };
   const onDown = () => { if (demoAbort) demoAbort(); };
@@ -1717,6 +1726,7 @@ async function runDemo(){
     }
   } catch (e) { /* aborted */ }
   finally {
+    document.body.classList.remove('demo-active');
     window.removeEventListener('keydown', onKey);
     map.getCanvas().removeEventListener('pointerdown', onDown);
     demoRestore(demoSnapshot);
