@@ -679,6 +679,7 @@
   <span id="layer-pills" style="display:contents"></span>
   <button class="toggle-pill" onclick="recenterMap()">Recenter</button>
   <button class="toggle-pill active" id="dim-toggle" onclick="toggleDimension(this)">3D</button>
+  <button class="toggle-pill active" id="terrain-toggle" onclick="toggleTerrain(this)" title="เปิด/ปิดภูมิประเทศ 3D">⛰</button>
   <button class="toggle-pill" id="base-toggle" onclick="toggleBasemap(this)" title="สลับ basemap">🛰</button>
   <button class="toggle-pill" id="forecast-toggle" onclick="toggleForecast(this)" style="display:none" title="Flood forecast">📈</button>
   <div style="position:relative">
@@ -1184,18 +1185,23 @@ function recenterMap() {
 
 // ── 3D / 2D toggle ──────────────────────────────────────────
 let is3D = true;
+let terrainOn = true;   // user preference — perf mode and the 3D toggle both respect it
+function applyTerrainState(){
+  const on = terrainOn && is3D && perfModeCount === 0;
+  map.setTerrain(on ? { source:'dem', exaggeration:TERRAIN_EXAG } : null);
+  if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', on ? 'visible' : 'none');
+}
+function toggleTerrain(btn){
+  terrainOn = !terrainOn;
+  if (btn) btn.classList.toggle('active', terrainOn);
+  applyTerrainState();
+  showToast(terrainOn ? '⛰ Terrain on' : '⛰ Terrain off');
+}
 function toggleDimension(btn) {
   is3D = !is3D;
   btn.textContent = is3D ? '3D' : '2D';
-  if (is3D) {
-    map.setTerrain({ source:'dem', exaggeration:TERRAIN_EXAG });
-    if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', 'visible');
-    map.easeTo({ pitch:60, bearing:-17, duration:700 });
-  } else {
-    map.setTerrain(null);                       // flat — drops elevation mesh
-    if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', 'none');
-    map.easeTo({ pitch:0, bearing:0, duration:700 });   // top-down 2D
-  }
+  applyTerrainState();
+  map.easeTo(is3D ? { pitch:60, bearing:-17, duration:700 } : { pitch:0, bearing:0, duration:700 });
 }
 
 // ── BASEMAP TOGGLE (satellite <-> dark) ─────────────────────
@@ -1625,17 +1631,11 @@ function togglePlay(){
 let perfModeCount = 0;
 function perfModeEnter(){
   perfModeCount++;
-  if (perfModeCount === 1 && is3D){
-    map.setTerrain(null);
-    if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', 'none');
-  }
+  if (perfModeCount === 1) applyTerrainState();
 }
 function perfModeExit(){
   perfModeCount = Math.max(0, perfModeCount - 1);
-  if (perfModeCount === 0 && is3D){
-    map.setTerrain({ source:'dem', exaggeration:TERRAIN_EXAG });
-    if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', 'visible');
-  }
+  if (perfModeCount === 0) applyTerrainState();
 }
 // ── DEMO MODE (auto-tour) ───────────────────────────────────
 let demoRunning = false, demoAbort = null, demoSnapshot = null;
