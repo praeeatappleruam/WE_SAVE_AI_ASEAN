@@ -33,3 +33,7 @@ def test_inject_missing_marker_raises():
 def test_inject_preserves_backslashes():
     out = emb.inject(HTML, 'TIMELINE', '{"s":"a\\\\nb"}')
     assert '"a\\\\nb"' in out
+
+
+def test_sources_cover_all_markers():
+    assert set(emb.SOURCES.keys()) == {'TIMELINE', 'HOTSPOT', 'BUILDINGS', 'FORECAST', 'EXPLAIN'}

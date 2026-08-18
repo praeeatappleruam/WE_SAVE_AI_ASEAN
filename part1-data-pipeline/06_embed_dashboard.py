@@ -13,6 +13,8 @@ SOURCES = {
     'TIMELINE': ('timeline_data.json', '04_generate_timeline.py'),
     'HOTSPOT': ('hotspot_grid.json', '05_hotspot_analysis.py'),
     'BUILDINGS': ('buildings_render.json', '04_generate_timeline.py'),
+    'FORECAST': ('forecast_data.json', '07_train_flood_model.py'),
+    'EXPLAIN': ('route_explanations.json', '08_route_explanations.py'),
 }
 
 
