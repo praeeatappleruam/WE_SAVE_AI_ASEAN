@@ -1768,6 +1768,7 @@ function buildShareURL(){
   if (TIMELINE) params.set('t', tStep);
   params.set('layers', LAYER_REGISTRY.filter(e => e.visible).map(e => e.key).join(','));
   params.set('base', baseMode);
+  if (!terrainOn) params.set('terrain', 'off');
   params.set('cam', [c.lng.toFixed(5), c.lat.toFixed(5), map.getZoom().toFixed(2),
                      map.getPitch().toFixed(0), map.getBearing().toFixed(0)].join(','));
   if (selectedUser) params.set('sel', selectedUser);
@@ -1794,6 +1795,9 @@ function applyShareParams(){
   if (!q.toString()) return false;
   if (q.get('base') === 'dark' && baseMode !== 'dark')
     toggleBasemap(document.getElementById('base-toggle'));
+  const tq = q.get('terrain');
+  if ((tq === 'off' && terrainOn) || (tq === 'on' && !terrainOn))
+    toggleTerrain(document.getElementById('terrain-toggle'));
   if (q.get('layers') !== null){
     const want = new Set(q.get('layers').split(',').filter(Boolean));
     LAYER_REGISTRY.forEach(e => { if (e.visible !== want.has(e.key)) toggleLayer(e.key); });
