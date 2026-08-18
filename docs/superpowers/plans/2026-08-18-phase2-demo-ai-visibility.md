@@ -37,7 +37,7 @@
 - Create: `part1-data-pipeline/tests/test_forecast.py`
 
 **Interfaces (Task 2 ใช้):**
-- `N_EVENT_HOURS = 48`, `FEATURES` (6 ชื่อ), `SAMPLE_T_RANGE(n) -> range(6, n-6)`
+- `N_EVENT_HOURS = 48`, `FEATURES` (6 ชื่อ)
 - `gen_event(rng, base=2.0) -> (levels[48], rains[48])`
 - `gen_training_events(n_events, rng) -> list[(levels, rains)]`
 - `make_features(levels, rains, t) -> list[6 float] | None` (None เมื่อ t<6 หรือ t+6 เกิน)
