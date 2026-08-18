@@ -601,12 +601,18 @@
   .why-bar { height:4px; border-radius:2px; background:rgba(40,60,90,0.12); margin-top:4px; }
   .why-bar > div { height:100%; border-radius:2px; }
   .why-rej { background:var(--accent-danger-tint); border-color:rgba(232,84,111,0.3); }
+  /* ── DEMO MODE ──────────────────────────────────────── */
+  .demo-caption { position:fixed; top:96px; left:50%; transform:translateX(-50%);
+    z-index:1090; background:rgba(22,24,28,0.88); color:#fff; font-size:17px; font-weight:600;
+    padding:12px 22px; border-radius:14px; max-width:720px; text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,0.35); transition:opacity 0.4s; }
 </style>
 </head>
 <body>
 
 <!-- FULL-VIEWPORT MAP -->
 <div id="map"></div>
+<div id="demo-caption" class="demo-caption" style="display:none"></div>
 
 <!-- A. LEFT ICON RAIL -->
 <nav class="rail glass anim">
@@ -634,6 +640,7 @@
   <div class="top-right">
     <span class="chip"><span class="teal-dot"></span>🐋 Orca Bot Online</span>
     <span class="clock" id="clock">--:--:--</span>
+    <button class="ghost-btn" id="demo-btn" onclick="runDemo()">▶ Demo</button>
     <button class="ghost-btn" onclick="copyShareLink()">🔗 Share</button>
     <button class="ghost-btn" onclick="downloadReport()">⤓ Download</button>
   </div>
@@ -1602,6 +1609,122 @@ function togglePlay(){
   }, 800);
 }
 
+// ── DEMO MODE (auto-tour) ───────────────────────────────────
+let demoRunning = false, demoAbort = null, demoSnapshot = null;
+function demoWait(ms){
+  return new Promise((res, rej) => {
+    const id = setTimeout(res, ms);
+    demoAbort = () => { clearTimeout(id); rej(new Error('demo-abort')); };
+  });
+}
+function demoCaption(text){
+  const el = document.getElementById('demo-caption');
+  el.textContent = text || '';
+  el.style.display = text ? 'block' : 'none';
+}
+const DEMO_SCRIPT = [
+  { caption: 'Hat Yai, Thailand — 6 hours before flood peak',
+    run: async () => {
+      map.jumpTo({ center:[100.44, 6.95], zoom:10.5, pitch:0, bearing:0 });
+      stepTo(4);
+      map.flyTo({ center:[100.479, 7.003], zoom:14, pitch:64, bearing:-20, duration:6000 });
+      await demoWait(7500);
+    } },
+  { caption: "WE SAVE predicts the flood hour by hour — every building's risk, live",
+    run: async () => { for (let t = 5; t <= 14; t++){ stepTo(t); await demoWait(1100); } } },
+  { caption: 'Getis-Ord Gi* hot spot analysis reveals where SOS calls intensify',
+    run: async () => {
+      if (baseMode !== 'dark') toggleBasemap(document.getElementById('base-toggle'));
+      const hs = regGet('hotspot');
+      if (hs && !hs.visible) toggleLayer('hotspot');
+      map.easeTo({ bearing:-40, duration:5000 });
+      await demoWait(11000);
+    } },
+  { caption: 'Khun Yai Somsri, 78, wheelchair — a route her body can actually take',
+    run: async () => {
+      const hs = regGet('hotspot');
+      if (hs && hs.visible) toggleLayer('hotspot');
+      selectUser('user_001');
+      showRoute('user_001');
+      await demoWait(2500);
+      const b = document.querySelector('.why-btn');
+      if (b) b.click();
+      await demoWait(12000);
+    } },
+  { caption: 'XGBoost forecasts river levels 6 hours ahead — verified on holdout data',
+    run: async () => {
+      if (typeof toggleForecast === 'function' && typeof FORECAST !== 'undefined' && FORECAST){
+        stepTo(10);
+        if (document.getElementById('forecast-card').style.display === 'none')
+          toggleForecast(document.getElementById('forecast-toggle'));
+        await demoWait(11000);
+      }
+    } },
+  { caption: 'Built for those left behind. WE SAVE.',
+    run: async () => {
+      if (typeof FORECAST !== 'undefined' && FORECAST &&
+          document.getElementById('forecast-card').style.display !== 'none')
+        toggleForecast(document.getElementById('forecast-toggle'));
+      stepTo(TIMELINE ? TIMELINE.steps.length - 1 : 0);
+      map.flyTo({ ...HOME_VIEW, duration:5000 });
+      await demoWait(8000);
+    } },
+];
+function demoTakeSnapshot(){
+  const c = map.getCenter();
+  return {
+    t: tStep, base: baseMode, sel: selectedUser,
+    layers: LAYER_REGISTRY.map(e => ({ key: e.key, v: e.visible })),
+    cam: { center:[c.lng, c.lat], zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() },
+    fc: !!(document.getElementById('forecast-card') &&
+           document.getElementById('forecast-card').style.display !== 'none'),
+  };
+}
+function demoRestore(s){
+  if (!s) return;
+  if (baseMode !== s.base) toggleBasemap(document.getElementById('base-toggle'));
+  s.layers.forEach(o => { const e = regGet(o.key); if (e && e.visible !== o.v) toggleLayer(o.key); });
+  renderLayerPills();
+  if (TIMELINE) stepTo(s.t);
+  map.jumpTo(s.cam);
+  const fcOpen = document.getElementById('forecast-card') &&
+                 document.getElementById('forecast-card').style.display !== 'none';
+  if (typeof toggleForecast === 'function' && typeof FORECAST !== 'undefined' && FORECAST && fcOpen !== s.fc)
+    toggleForecast(document.getElementById('forecast-toggle'));
+  if (!s.sel){
+    clearUserBuildingHighlight();
+    document.querySelectorAll('[id^="route-"]').forEach(el => el.remove());
+    activeRoutes = {};
+    rebuildRoutes();
+    selectedUser = null;
+  }
+  demoCaption('');
+}
+async function runDemo(){
+  const btn = document.getElementById('demo-btn');
+  if (demoRunning){ if (demoAbort) demoAbort(); return; }
+  demoRunning = true;
+  demoSnapshot = demoTakeSnapshot();
+  btn.textContent = '⏹ Stop';
+  const onKey = e => { if (e.key === 'Escape' && demoAbort) demoAbort(); };
+  const onDown = () => { if (demoAbort) demoAbort(); };
+  window.addEventListener('keydown', onKey);
+  map.getCanvas().addEventListener('pointerdown', onDown);
+  try {
+    for (const scene of DEMO_SCRIPT){
+      demoCaption(scene.caption);
+      await scene.run();
+    }
+  } catch (e) { /* aborted */ }
+  finally {
+    window.removeEventListener('keydown', onKey);
+    map.getCanvas().removeEventListener('pointerdown', onDown);
+    demoRestore(demoSnapshot);
+    demoRunning = false;
+    demoAbort = null;
+    btn.textContent = '▶ Demo';
+  }
+}
 // ── SHAREABLE STATE LINKS (GeoLibre ?tool= style) ───────────
 function buildShareURL(){
   const c = map.getCenter();
