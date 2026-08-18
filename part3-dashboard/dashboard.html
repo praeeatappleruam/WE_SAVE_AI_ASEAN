@@ -884,6 +884,7 @@ function densify(a, b, n){ const out=[]; for(let i=0;i<n;i++){const t=i/n; out.p
 function initMap() {
   map = new maplibregl.Map({
     container: 'map',
+    pixelRatio: Math.min(window.devicePixelRatio || 1, 1.25),
     center: HOME_VIEW.center, zoom: HOME_VIEW.zoom,
     pitch: HOME_VIEW.pitch, bearing: HOME_VIEW.bearing, maxPitch: 85,
     style: {
@@ -1610,15 +1611,32 @@ function renderZonesAt(t){
 }
 function togglePlay(){
   const btn = document.getElementById('tb-play');
-  if (playTimer){ clearInterval(playTimer); playTimer = null; btn.textContent = '▶'; return; }
+  if (playTimer){ clearInterval(playTimer); playTimer = null; btn.textContent = '▶'; perfModeExit(); return; }
   if (tStep >= TIMELINE.steps.length - 1) stepTo(0);
   btn.textContent = '⏸';
+  perfModeEnter();
   playTimer = setInterval(() => {
     if (tStep >= TIMELINE.steps.length - 1){ togglePlay(); return; }
     stepTo(tStep + 1);
   }, 800);
 }
 
+// ── PERFORMANCE MODE — terrain off during heavy animation (iGPU) ──
+let perfModeCount = 0;
+function perfModeEnter(){
+  perfModeCount++;
+  if (perfModeCount === 1 && is3D){
+    map.setTerrain(null);
+    if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', 'none');
+  }
+}
+function perfModeExit(){
+  perfModeCount = Math.max(0, perfModeCount - 1);
+  if (perfModeCount === 0 && is3D){
+    map.setTerrain({ source:'dem', exaggeration:TERRAIN_EXAG });
+    if (map.getLayer('hill')) map.setLayoutProperty('hill', 'visibility', 'visible');
+  }
+}
 // ── DEMO MODE (auto-tour) ───────────────────────────────────
 let demoRunning = false, demoAbort = null, demoSnapshot = null;
 // NOTE: demoAbort is re-armed per demoWait; scenes must only await demoWait() — a bare await on anything else would open an abort-swallowing window.
@@ -1637,7 +1655,7 @@ const DEMO_SCRIPT = [
   { caption: 'Hat Yai, Thailand — 6 hours before flood peak',
     run: async () => {
       if (baseMode !== 'sat') toggleBasemap(document.getElementById('base-toggle'));
-      map.jumpTo({ center:[100.44, 6.95], zoom:10.5, pitch:0, bearing:0 });
+      map.jumpTo({ center:[100.462, 6.988], zoom:12.4, pitch:20, bearing:-8 });
       stepTo(4);
       map.flyTo({ center:[100.479, 7.003], zoom:14, pitch:64, bearing:-20, duration:6000 });
       await demoWait(7500);
@@ -1720,6 +1738,7 @@ async function runDemo(){
   demoRunning = true;
   demoSnapshot = demoTakeSnapshot();
   document.body.classList.add('demo-active');
+  perfModeEnter();
   btn.textContent = '⏹ Stop';
   const onKey = e => { if (e.key === 'Escape' && demoAbort) demoAbort(); };
   const onDown = () => { if (demoAbort) demoAbort(); };
@@ -1736,6 +1755,7 @@ async function runDemo(){
     window.removeEventListener('keydown', onKey);
     map.getCanvas().removeEventListener('pointerdown', onDown);
     demoRestore(demoSnapshot);
+    perfModeExit();
     demoRunning = false;
     demoAbort = null;
     btn.textContent = '▶ Demo';
